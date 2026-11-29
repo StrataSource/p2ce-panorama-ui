@@ -2,7 +2,7 @@
 
 class LobbyDevSubmenu {
 
-    static submenuPanel: Panel;
+	static submenuPanel: Panel;
 
 	static dumpSlotList() {
 		let slot = 0;
@@ -42,7 +42,8 @@ class LobbyDevSubmenu {
 		});
 	}
 
-    static onLoad() {
+
+	static onLoad() {
         this.submenuPanel = $.GetContextPanel();
 
         $.RegisterForUnhandledEvent('PanoramaComponent_P2CELobby_LobbyStateChanged', (metadata: LobbyData) => {

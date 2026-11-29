@@ -300,9 +300,10 @@ class MenuManager {
 				UiToolkitAPI.ShowCustomLayoutPopupParameters(
 					'wait',
 					'file://{resources}/layout/modals/popups/wait.xml',
-					'title=[HC] Please wait&desc=[HC] Joining lobby...'
+					'title=[HC] Please Wait&desc=[HC] Joining Lobby...'
 				);
 			});
+
 			$.RegisterForUnhandledEvent('PanoramaComponent_P2CELobby_LobbyJoinFailed', (lobby: steamID, reason: string) => {
 				UiToolkitAPI.CloseAllVisiblePopups();
 				UiToolkitAPI.ShowGenericPopupOk(

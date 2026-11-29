@@ -69,38 +69,6 @@ const TEAM_META_KEYS: Readonly<Partial<Record<LobbyTeam, TeamMetaKeys>>> = {
 // Which assets should get the addon base path appended.
 const PREFIXED_WITH_BASE: ReadonlySet<TeamAssetKey> = new Set(['icon', 'bgMovie', 'bgImage']);
 
-// Pull from the meta key defined for the campaign. prefixBasePath is used for some keys that need the addon relative directory.
-function readCampaignMeta(pair: CampaignPair, key: CampaignMeta | undefined, prefixBasePath: boolean): string | undefined {
-	if (key === undefined)
-		return undefined;
-
-	const value = pair.campaign.meta.get(key);
-	if (!value)
-		return undefined; // Will fall back to the default if CampaignMeta key is not set.
-
-	return prefixBasePath ? `${getCampaignAssetPath(pair)}${value}` : value;
-}
-
-// Called whenever the campaign changes to retrieve the assets for the team.
-function resolveTeamAssets(pair: CampaignPair): Record<LobbyTeam, TeamAssets> {
-	const teamAssets = {} as Record<LobbyTeam, TeamAssets>;
-
-	for (const team of Object.keys(DEFAULT_TEAM_ASSETS).map(Number) as LobbyTeam[]) {
-
-		const defaults: TeamAssets = DEFAULT_TEAM_ASSETS[team];
-		const keys: TeamMetaKeys = TEAM_META_KEYS[team] ?? {};
-		const assetsForTeam: TeamAssets = { ...defaults }; // Always starts from the defaults, never from the previous campaign to prevent any accidental overlap of assets.
-
-		for (const key of Object.keys(defaults) as TeamAssetKey[]) {
-			assetsForTeam[key] = readCampaignMeta(pair, keys[key], PREFIXED_WITH_BASE.has(key)) ?? defaults[key];
-		}
-
-		teamAssets[team] = assetsForTeam;
-	}
-
-	return teamAssets;
-}
-
 const READY_STATE_UI: Readonly<Record<LobbyMemberReadyState, Record<string, string>>> = {
 	[LobbyMemberReadyState.NOT_READY]:          { text: '[HC] Not Ready',             btnClass: 'button--red'    },
 	[LobbyMemberReadyState.DOWNLOADING_ADDONS]: { text: '[HC] Downloading Addons...', btnClass: 'button--yellow' },
@@ -121,82 +89,6 @@ function isValidTeam(team: LobbyTeam) {
 			return false;
 	}
 }
-
-//#region commented out ready state code
-
-/**
- * @brief Get number of players on a specific team.
- * @param team Team to get number of players on.
- * @returns Number of players
- */
-// function getNumPlayersOnTeam(team: LobbyTeam): number {
-// 	if (!isValidTeam(team)) {
-// 		//! It is intentional that the code must error out completely if a invalid team is set for players. This represents a issue with the Panorama or backend code, and hopefully caused by nothing user facing.
-// 		throw new Error('Invalid team has been specified for getPlayersOnTeam!');
-// 	}
-
-// 	let numPlayers = 0;
-// 	LobbyMenu.lobbyInfo.lobbySlots.forEach(slot => {
-// 		if (!slot.lobbyPlayer) return;
-
-// 		if (slot.lobbyPlayer.team === team) numPlayers++;
-// 	});
-
-// 	return numPlayers;
-// }
-
-/**
- * @brief Check if there are enough players to meet the minimum campaign requirement.
- * @returns True if there are enough players.
- */
-// function enoughPlayersForGame(): boolean {
-// 	let teamCount = 0;
-// 	for (let team = LobbyTeam.RED; team < LobbyTeam.COUNT; team++) {
-// 		if (teamCount === LobbyMenu.lobbyInfo.lobbySettings.maxNumTeams) break;
-
-// 		const numTeamPlayers = getNumPlayersOnTeam(team);
-// 		if (numTeamPlayers < LobbyMenu.lobbyInfo.lobbySettings.requiredNumTeamPlayers)
-// 			return false;
-
-// 		teamCount++;
-// 	}
-
-// 	return true;
-// }
-
-/**
- * @brief Check if all players are in the READY status.
- * @returns True if all players are ready.
- */
-// function allPlayersReady() : boolean {
-// 	LobbyMenu.lobbyInfo.lobbySlots.forEach(slot => {
-// 		if (slot.lobbyPlayer?.state !== LobbyMemberReadyState.READY)
-// 			return false;
-// 	});
-
-// 	return true;
-// }
-
-// LobbyMenu
-	// static canStartGame(): boolean {
-
-	// 	// Requirements for the game to start:
-	// 	// 1. Lobby has enough players for the campaign.
-	// 	// 2. Each team has enough players for the campaign, ex. no 2v1 situations.
-	// 	// 3. Players are readied up and all players have installed addons.
-
-	// 	if (this.numPlayers < this.lobbySettings.requiredPlayers)
-	// 		return false;
-	// 	else if (!enoughPlayersForGame())
-	// 		return false;
-	// 	else if (!allPlayersReady())
-	// 		return false;
-
-	// 	return true;
-	// }
-
-//#endregion
-
 
 /**
  * Panel for a player slot.
@@ -222,6 +114,9 @@ class PlayerEntry {
 	teamIcon?: Image;
 	teamSwitchBtn?: Button;
 
+	//#region Ctor/Dtor
+
+	// TODO: Get rid of second parameter, useless.
 	constructor(lobbyPlayer: LobbyPlayer | null, slotIndex: number) {
 		const id: string = lobbyPlayer ? `playerslot_${lobbyPlayer.id}` : `playerslot_empty${slotIndex}`
 		this.playerEntryPanel = $.CreatePanel('Panel', LobbyMenu.playerListPanel, id);
@@ -238,6 +133,7 @@ class PlayerEntry {
 		}
 
 		this.lobbyPlayer = lobbyPlayer;
+
 		this.lobbyPlayer.team = (LobbyMenu.lobbyInfo.lobbySlots.size % 2 === 0) ? LobbyTeam.BLUE : LobbyTeam.RED; // TODO: IMPLEMENT DEFAULT_TEAM PROPERLY! //LobbyMenu.lobbyInfo.lobbySettings.defaultTeam;
 		this.playerAvatar = this.playerEntryPanel.FindChildTraverse('PlayerAvatar')!;
 		this.playerAvatar.steamid = this.lobbyPlayer.id;
@@ -309,6 +205,9 @@ class PlayerEntry {
 		this.playerEntryPanel.DeleteAsync(0);
 	}
 
+	//#endregion
+
+	// Update the slots campaign assets and other data.
 	updateTeamMeta() {
 		if (!this.lobbyPlayer)
 			return;
@@ -316,10 +215,9 @@ class PlayerEntry {
 		const assets = LobbyMenu.getTeamAssets(this.lobbyPlayer.team);
 		this.playerEntryPanel.SetDialogVariable('teamName', assets.name);
 		this.teamIcon!.SetImage(assets.icon);
-
-		//this.emptySlotAvatar.SetImage(LobbyMenu.emptySlotAvatarSrc);
 	}
 
+	// Set the ready, not ready, and downloading addons indicators.
 	setStatusIndicator(state: LobbyMemberReadyState) {
 		if (!this.lobbyPlayer)
 			return;
@@ -358,9 +256,16 @@ class PlayerEntry {
 
 		$.PlaySoundEvent('UIPanorama.P2CE.MenuError');
 		// TODO: Allow the host to be able to input a custom ban message.
+		// UiToolkitAPI.ShowCustomLayoutPopupParameters(
+		// 	'BanPopup',
+		// 	'file://{resources}/layout/modals/popups/wait.xml',
+		// 	'redSubmit=1&title=[HC] Banning Player&desc=[HC] Are you sure you want to ban this user from the current lobby?'
+		// 	+ `\nUsername: ${this.lobbyPlayer!.name}\nSteamID: ${this.lobbyPlayer!.id}`
+		// )
+
 		UiToolkitAPI.ShowGenericPopupYesNo(
-			'[HC] Are you sure?',
-			'[HC] Are you sure you want to ban this user from the current lobby?' + `\nUsername: ${this.lobbyPlayer!.name}\nSteamID: ${this.lobbyPlayer!.id}`,
+			'[HC] Banning Player',
+			'[HC] Are you sure you want to ban this user from the current lobby?',
 			'warning-popup',
 			() => {
 				$.Msg(`Banned player: ${this.lobbyPlayer!.name} (${this.lobbyPlayer!.id})`);
@@ -399,7 +304,8 @@ class PlayerEntry {
 			});
 		}
 
-		UiToolkitAPI.ShowSimpleContextMenu('', '', items);
+		$.Msg(this.teamSwitchBtn!.id)
+		UiToolkitAPI.ShowSimpleContextMenu(this.teamSwitchBtn!.id, 'TeamSwitchContextMenu', items);
 	}
 }
 
@@ -421,6 +327,39 @@ class LobbyMenu {
 	static emptySlotAvatarSrc: string = 'file://{images}/menu/missing-cover.png';
 
 	//#region Helpers
+
+	// Pull from the meta key defined for the campaign. prefixBasePath is used for some keys that need the addon relative directory.
+	private static readCampaignMeta(pair: CampaignPair, key: CampaignMeta | undefined, prefixBasePath: boolean): string | undefined {
+		if (key === undefined)
+			return undefined;
+
+		const value = pair.campaign.meta.get(key);
+		if (!value)
+			return undefined; // Will fall back to the default if CampaignMeta key is not set.
+
+		return prefixBasePath ? `${getCampaignAssetPath(pair)}${value}` : value;
+	}
+
+	// Called whenever the campaign changes to retrieve the assets for the team.
+	private static resolveTeamAssets(pair: CampaignPair): Record<LobbyTeam, TeamAssets> {
+		const teamAssets = {} as Record<LobbyTeam, TeamAssets>;
+
+		for (const team of Object.keys(DEFAULT_TEAM_ASSETS).map(Number) as LobbyTeam[]) {
+
+			const defaults: TeamAssets = DEFAULT_TEAM_ASSETS[team];
+			const keys: TeamMetaKeys = TEAM_META_KEYS[team] ?? {};
+			const assetsForTeam: TeamAssets = { ...defaults }; // Always starts from the defaults, never from the previous campaign to prevent any accidental overlap of assets.
+
+			for (const key of Object.keys(defaults) as TeamAssetKey[]) {
+				assetsForTeam[key] = this.readCampaignMeta(pair, keys[key], PREFIXED_WITH_BASE.has(key)) ?? defaults[key];
+			}
+
+			teamAssets[team] = assetsForTeam;
+		}
+
+		return teamAssets;
+	}
+
 
 	public static getTeamAssets(team: LobbyTeam): TeamAssets {
 		return this.teamAssets[team];
@@ -463,6 +402,54 @@ class LobbyMenu {
 			$.Msg(`Team ${team}: ${JSON.stringify(this.teamAssets[team])}`);
 		}
 		$.Msg('------------------');
+	}
+
+	private static readonly fakePlayerSteamID: Map<steamID, string> = new Map<steamID, string>([
+		[ '76561197960287930', 'Gabe Newell' ],
+		[ '76561198338990133', '\\n' ],
+		[ '76561199136235250', 'lenship2' ],
+		[ '76561198031029097', 'Ozxybox' ],
+	]);
+
+	private static fillFakePlayers() {
+		$.Msg('------------------');
+		$.Msg('Adding fake players to player lobby!');
+
+		let index = 0;
+		for (const player of P2CELobbyAPI.GetPlayerList()) {
+			if (!player)
+				continue;
+
+			this.lobbyInfo.lobbySlots.set(player.id, new PlayerEntry(player, index++));
+		}
+
+		for (const fakePlayer of this.fakePlayerSteamID) {
+			this.lobbyInfo.lobbySlots.set(fakePlayer[0], new PlayerEntry({owner: false, id: fakePlayer[0], name: fakePlayer[1], state: LobbyMemberReadyState.NOT_READY, team: LobbyTeam.ANY  }, index++))
+		}
+
+		for (; index < this.lobbyInfo.lobbySettings.maxPlayers; index++) {
+			this.lobbyInfo.lobbySlots.set(index, new PlayerEntry(null, index));
+		}
+
+		// this.playerJoin(UserAPI.GetXUID(), true);	// You
+		// this.playerJoin('76561198046114191');		// storm
+		// this.playerJoin(''); 		// lenship2
+		// this.playerJoin('76561198827650159'); 		// D0ctorZer0 (Ash)
+		// this.playerJoin(''); 		// Ozxybox
+		// this.playerJoin('76561198132780615'); 		// JJl77
+		// this.playerJoin('76561198037202538'); 		// HugoBDesigner
+		// this.playerJoin('76561198110464793'); 		// Avery
+		// this.playerJoin('76561198029590837'); 		// Smaed
+		// this.playerJoin('76561198349038620'); 		// JoLoZ
+		// this.playerJoin('76561198114725103'); 		// SCell555
+		// this.playerJoin('76561198169437299'); 		// Hazel Rose
+		// this.playerJoin(''); 		// Gabe Newell
+		// this.playerJoin('76561199038901613'); 		// PhoenyxSource
+		// this.playerJoin(''); 		// \n
+
+
+		$.Msg('------------------');
+
 	}
 
 	//#endregion
@@ -540,7 +527,7 @@ class LobbyMenu {
 				cheats: false,
 
 				allowClientInvites: false,
-				visibility: LobbyVisibility.FRIENDS_ONLY,
+				visibility: LobbyVisibility.PRIVATE,
 
 				maxPlayers: 2,
 				requiredPlayers: 2,
@@ -563,6 +550,7 @@ class LobbyMenu {
 		UiToolkitAPI.GetGlobalObject()[GlobalUiObjects.UI_LOBBYINFO] = this.lobbyInfo;
 	}
 
+	// Called by Panorama to receive and update the lobby's information as well as switch it to another campaign.
 	private static onLobbyStateChanged(lobbyData: LobbyData) {
 		const prevCampaign = this.lobbyInfo.lobbyData.campaign;
 		this.lobbyInfo.lobbyData = lobbyData;
@@ -593,6 +581,7 @@ class LobbyMenu {
 		}
 	}
 
+	// Wipe and remake all lobby slots when users join or leave and whenever campaigns changes to update assets.
 	// TODO: Instead of destructing all slots, remove the players who left and condense or find a available slot if joining instead of remaking the list.
 	static updateLobbySlots() {
 		this.lobbyInfo.lobbySlots.forEach(slot => slot.destructor());
@@ -602,8 +591,10 @@ class LobbyMenu {
 		for (const player of P2CELobbyAPI.GetPlayerList()) {
 			if (!player)
 				continue;
+
 			this.lobbyInfo.lobbySlots.set(player.id, new PlayerEntry(player, index++));
 		}
+
 		for (; index < this.lobbyInfo.lobbySettings.maxPlayers; index++) {
 			this.lobbyInfo.lobbySlots.set(index, new PlayerEntry(null, index));
 		}
@@ -613,23 +604,24 @@ class LobbyMenu {
 
 	//#region Campaign Handling
 
+	// Load the campaign assets for the client.
 	static loadCampaignMenuAssets(team: LobbyTeam) {
 		this.stopMusic();
 		const pair = this.campaignPair;
 		if (!pair)
 			return;
 
-		this.gameLogo.SetImage(readCampaignMeta(pair, CampaignMeta.FULL_LOGO, true) ?? getRandomFallbackImage());
+		this.gameLogo.SetImage(this.readCampaignMeta(pair, CampaignMeta.FULL_LOGO, true) ?? getRandomFallbackImage());
 
-		// Spectator specifically needs to inherit Red teams assets.
+		// Spectator will inherit Red teams assets.
 		const teamAsset = this.teamAssets[team === LobbyTeam.SPECTATOR ? LobbyTeam.RED : team];
-		const pick = (teamVal: string, key: CampaignMeta, prefixBase: boolean) => (teamVal || readCampaignMeta(pair, key, prefixBase) || '');
-
+		const pick = (teamVal: string, key: CampaignMeta, prefixBase: boolean) => (teamVal || this.readCampaignMeta(pair, key, prefixBase) || '');
 		const bg = {
 			music: pick(teamAsset.bgMusic, CampaignMeta.BG_MUSIC, false),
 			movie: pick(teamAsset.bgMovie, CampaignMeta.BG_MOVIE, true),
 			image: pick(teamAsset.bgImage, CampaignMeta.BG_IMG, true),
 		};
+
 		if (GameInterfaceAPI.GetSettingBool('developer'))
 			$.Msg(`Background: music = "${bg.music}" movie = "${bg.movie}" image = "${bg.image}"`);
 
@@ -650,11 +642,12 @@ class LobbyMenu {
 			this.bgMusicID = $.PlaySoundEvent(bg.music);
 	}
 
-	private static applyMultiplayerOptions(pair: CampaignPair) {
+	// Handle lobby settings.
+	private static applyLobbySettings(pair: CampaignPair) {
 		const settings = this.lobbyInfo.lobbySettings;
 		const opts = pair.campaign.multiplayer_options;
 
-		settings.allowSpectators = (readCampaignMeta(pair, CampaignMeta.ALLOW_SPECATORS, false) ?? 'false').toLowerCase() === 'true';
+		settings.allowSpectators = (this.readCampaignMeta(pair, CampaignMeta.ALLOW_SPECATORS, false) ?? 'false').toLowerCase() === 'true';
 
 		const baseMaxPlayers = this.clampOption(opts.max_players, 'max_players', { min: 2, max: 33 });
 		const baseMaxNumTeams = this.clampOption(opts.max_num_teams, 'max_num_teams', { min: 2 });
@@ -668,11 +661,13 @@ class LobbyMenu {
 		settings.maxNumTeams = baseMaxNumTeams + (settings.allowSpectators ? 1 : 0);
 	}
 
+	// Load in a campaign by its campaign pair. Will update the lobbies settings as set by the campaign and update all team assets.
 	private static applyCampaign(pair: CampaignPair) {
 		this.campaignPair = pair;
-		this.teamAssets = resolveTeamAssets(pair);
-		this.emptySlotAvatarSrc = readCampaignMeta(pair, CampaignMeta.EMPTY_SLOT_AVATAR_IMG, true) ?? DEFAULT_ICON;
-		this.applyMultiplayerOptions(pair);
+		this.teamAssets = this.resolveTeamAssets(pair);
+		this.emptySlotAvatarSrc = this.readCampaignMeta(pair, CampaignMeta.EMPTY_SLOT_AVATAR_IMG, true) ?? DEFAULT_ICON;
+		this.applyLobbySettings(pair);
+
 		if (GameInterfaceAPI.GetSettingBool('developer'))
 			this.dumpDebugInfo();
 	}
@@ -691,7 +686,7 @@ class LobbyMenu {
 
 	//#region Player Handling
 
-	static onPlayerStateChanged(steamID: steamID, lobbyPlayer: LobbyPlayer) {
+	private static onPlayerStateChanged(steamID: steamID, lobbyPlayer: LobbyPlayer) {
 		if (!lobbyPlayer || steamID.length === 0) {
 			//! This indicates a issue with the Panorama event from the engine!
 			throw new Error('No valid LobbyPlayer or SteamID was given for PlayerStateChanged!');
@@ -724,7 +719,8 @@ class LobbyMenu {
 		}
 	}
 
-	static playerJoin(lobbyPlayer: LobbyPlayer) {
+	// Player joined, called by Panorama event.
+	private static playerJoin(lobbyPlayer: LobbyPlayer) {
 		$.Msg('Player joined!');
 		$.Msg(`Player Name: ${lobbyPlayer.name}`);
 		$.Msg(`Player SteamID: ${lobbyPlayer.id}`);
@@ -736,14 +732,16 @@ class LobbyMenu {
 			this.loadCampaignMenuAssets(lobbyPlayer.team);
 	}
 
-	static playerLeft(player: steamID) {
+	// Player left, called by Panorama event.
+	private static playerLeft(player: steamID) {
 		$.Msg('Player left!');
 		$.Msg(`Player SteamID: ${player}`);
 
 		this.updateLobbySlots();
 	}
 
-	static toggleReadyState() {
+	// Used by ready button.
+	private static toggleReadyState() {
 
 		const localLP = this.getLocalLobbyPlayer();
 		if (!localLP)
@@ -761,7 +759,8 @@ class LobbyMenu {
 
 	//#endregion
 
-	static requestExit() {
+	// Used by lobby exit button.
+	private static requestExit() {
 		$.PlaySoundEvent('UIPanorama.P2CE.MenuError');
 		UiToolkitAPI.ShowGenericPopupYesNo(
 			$.Localize('#Action_Quit_Lobby'),
@@ -778,8 +777,9 @@ class LobbyMenu {
 
 }
 
-type LobbyManSubMenus = 'lobby-info' | 'lobby-settings' | 'lobby-bans' | 'lobby-chat' | 'lobby-dev';
+type LobbyManSubmenus = 'lobby-info' | 'lobby-settings' | 'lobby-bans' | 'lobby-chat' | 'lobby-dev';
 
+// Class that handles the submenus of the lobby manager panel. Will just hold chat for non-host users.
 class LobbySubmenuManager {
 
 	static lobbyManPanelInsert: Panel = $('#LobbyManSubMenuInsert')!;
@@ -795,6 +795,7 @@ class LobbySubmenuManager {
 		if (GameInterfaceAPI.GetSettingBool('developer'))
 			this.devTabButton.visible = true;
 
+		// Hide everything but chat for clients.
 		if (P2CELobbyAPI.IsLobbyOwner()) {
 			this.infoTabButton.visible = true;
 			this.infoTabButton.SetSelected(true);
@@ -812,12 +813,13 @@ class LobbySubmenuManager {
 		this.chatTabButton.SetPanelEvent('onactivate', () => { this.loadSubMenu('lobby-chat') });
 		this.devTabButton.SetPanelEvent('onactivate', () => { this.loadSubMenu('lobby-dev') });
 
-		//! These are disabled for now as they aren't fully implemented.
+		//! TODO: These are disabled for now as they aren't fully implemented.
 		this.settingsTabButton.visible = false;
 		this.chatTabButton.visible = false;
 	}
 
-	static loadSubMenu(submenuXML: LobbyManSubMenus) {
+	// Load a requested submenu.
+	static loadSubMenu(submenuXML: LobbyManSubmenus) {
 		if (this.subMenuPanel)
 			this.unloadCurSubMenu();
 
@@ -825,6 +827,7 @@ class LobbySubmenuManager {
 		this.subMenuPanel.LoadLayout(`file://{resources}/layout/pages/main-menu/lobby-menu-submenus/${submenuXML}.xml`, false, false);
 	}
 
+	// Unload the current submenu.
 	static unloadCurSubMenu() {
 		if (!this.subMenuPanel)
 			return;

@@ -138,6 +138,10 @@
 				<Button id="ClientReadyButton" class="button button--red" onactivate="LobbyMenu.toggleReadyState();">
 					<Label id="ClientReadyButtonText" class="button__text" text="[HC] Not Ready" />
 				</Button>
+
+				<Button class="button mb-1" onactivate="LobbyMenu.fillFakePlayers();">
+					<Label class="button__text" text="Add Fake Players" />
+				</Button>
 			</Panel>
 		</Panel>
 	</Panel>

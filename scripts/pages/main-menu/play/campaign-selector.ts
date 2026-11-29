@@ -71,25 +71,7 @@ class CampaignEntry {
 		}
 
 		this.panel.SetPanelEvent('onactivate', () => {
-			const deps = WorkshopAPI.GetAddonDependenciesMissing(this.info.bucket.addon_id);
-			const campaign = `${this.info.bucket.id}/${this.info.campaign.id}`;
-			if (deps && deps.length > 0) {
-				UiToolkitAPI.ShowCustomLayoutPopupParameters(
-					'dependencies',
-					'file://{resources}/layout/modals/popups/addon-dependencies.xml',
-					`addon=${this.info.bucket.addon_id}&action=1&campaign=${campaign}`
-				);
-			} else {
-				if (this.info.campaign.multiplayer && !P2CELobbyAPI.IsInLobby()) {
-					P2CELobbyAPI.CreateLobby(campaign);
-				} else if (P2CELobbyAPI.IsInLobby()) { // Allows for reusing the selector menu in multiplayer lobbies.
-					P2CELobbyAPI.ChangeCampaign(campaign);
-					$.DispatchEvent('MainMenuCloseAllPages');
-				} else {
-					$.DispatchEvent('MainMenuAnimatedSwitch', campaign);
-					$.DispatchEvent('MainMenuCloseAllPages');
-				}
-			}
+			CampaignSelector.onCampaignSelected(this);
 		});
 		this.panel.SetPanelEvent('onmouseover', () => {
 			CampaignSelector.onCampaignHovered(this);
@@ -305,6 +287,39 @@ class CampaignSelector {
 		doAddButtons(allOtherCampaigns, true);
 
 		stripDevTagsFromLabels(this.campaignList);
+	}
+
+	static onCampaignSelected(e: CampaignEntry) {
+
+		const addonID = e.info.bucket.addon_id;
+		const deps = WorkshopAPI.GetAddonDependenciesMissing(addonID);
+		const campaign = `${e.info.bucket.id}/${e.info.campaign.id}`;
+
+		// Check for  any missing addon dependencies.
+		if (deps && deps.length > 0) {
+			UiToolkitAPI.ShowCustomLayoutPopupParameters(
+				'dependencies',
+				'file://{resources}/layout/modals/popups/addon-dependencies.xml',
+				`addon=${addonID}&action=1&campaign=${campaign}&lobbymode=${e.info.campaign.multiplayer}`
+			);
+			return;
+		}
+
+		if (e.info.campaign.multiplayer) {
+			if (!P2CELobbyAPI.IsInLobby()) {
+				P2CELobbyAPI.CreateLobby(campaign);
+				$.DispatchEvent('MainMenuCloseAllPages');
+				return;
+			}
+
+			// Allows for reusing the selector menu in multiplayer lobbies.
+			P2CELobbyAPI.ChangeCampaign(campaign);
+		} else {
+			// Single player
+			$.DispatchEvent('MainMenuAnimatedSwitch', campaign);
+		}
+
+		$.DispatchEvent('MainMenuCloseAllPages');
 	}
 
 	static onCampaignHovered(e: CampaignEntry) {
