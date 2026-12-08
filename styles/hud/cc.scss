@@ -8,13 +8,14 @@
 		vertical-align: bottom;
 		margin-bottom: 10%;
 		flow-children: down;
-		padding: 15px 25px;
+		padding: 10px 15px;
 		height: fit-children;
 		background-color: rgba(0, 0, 0, 0.75);
-		border-radius: 5px;
-		width: 1152px;
+		border-radius: 8px;
+		width: 1125px;
 		transition: opacity 0.25s ease-in-out 0s;
 		opacity: 0;
+		transform: translateY(-45px);
 
 		.MainMenu & {
 			margin-bottom: 12%;

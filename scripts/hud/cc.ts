@@ -42,19 +42,19 @@ class CaptionEntry {
 				break;
 
 			case 1:
-				style += "font-family: 'Univers LT Std 47 Cn Lt';";
+				style += `font-family: 'Univers LT Std 47 Cn Lt';letter-spacing: 1px;`;
 				break;
 
 			case 2:
-				style += `font-family: 'GorDIN';line-height: ${Math.ceil((CloseCaptioning.settings.fontSize / 20) * 24)}px;`;
+				style += `font-family: 'GorDIN';font-weight: semi-bold;line-height: ${Math.ceil((CloseCaptioning.settings.fontSize / 20) * 23)}px;transform: translateY(1px);`;
 				break;
 
 			case 3:
-				style += "font-family: 'Verdana';";
+				style += "font-family: 'Verdana';font-style: italic;letter-spacing: -1px;";
 				break;
 
 			case 4:
-				style += "font-family: 'Noto Sans';";
+				style += "font-family: 'Noto Sans';transform: translateY(1px);";
 				break;
 
 			case 5:
