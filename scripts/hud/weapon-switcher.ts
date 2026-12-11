@@ -15,6 +15,25 @@ class SwitcherData {
 	}
 }
 
+const weaponDictionary: Map<string, string> = new Map([
+
+	['weapon_portalgun', 		'#portal_portalgun'],
+	['weapon_paintgun', 		'#portal_paintgun'],
+	['weapon_crowbar', 			'#hl2_crowbar'],
+	['weapon_physcannon', 		'#hl2_gravitygun'],
+	['weapon_stunstick', 		'#hl2_stunstick'],
+	['weapon_pistol', 			'#hl2_pistol'],
+	['weapon_357', 				'#hl2_357handgun'],
+	['weapon_smg1', 			'#hl2_smg1'],
+	['weapon_ar2', 				'#hl2_pulse_rifle'],
+	['weapon_crossbow', 		'#hl2_crossbow'],
+	['weapon_shotgun', 			'#hl2_shotgun'],
+	['weapon_rpg', 				'#hl2_rpg'],
+	['weapon_frag', 			'#hl2_grenade'],
+	['weapon_bugbait',			'#hl2_bugbait'],
+
+]);
+
 class WeaponSwitcher {
 	static {
 		$.RegisterForUnhandledEvent('WeaponSelect', this.weaponSelected.bind(this));
@@ -226,6 +245,8 @@ class WeaponSwitcher {
 
 		this.updateWeaponsInfo();
 	}
+	
+
 
 	static constructPanels() {
 		$.GetContextPanel().RemoveAndDeleteChildren();
@@ -311,52 +332,16 @@ class WeaponSwitcher {
 						break;
 				}
 
-				//len - hl2 style weapon labels
+				let weaponLocalizedName: string | undefined = weaponDictionary.get(weapon.classname);
+				
 				const weaponLabel = $.CreatePanel('Label', weaponPanel, `${weapon.classname}-Label`);
-				switch (weapon.classname) {
-					case 'weapon_crowbar':
-						weaponLabel.text = 'CROWBAR';
-						break;
-					case 'weapon_physcannon':
-						weaponLabel.text = 'ZERO-POINT ENERGY GUN\n(GRAVITY GUN)';
-						break;
-					case 'weapon_portalgun':
-						weaponLabel.text = 'HANDHELD PORTAL DEVICE\n(PORTAL GUN)';
-						break;
-					case 'weapon_pistol':
-						weaponLabel.text = '9MM PISTOL';
-						break;
-					case 'weapon_357':
-						weaponLabel.text = '.357 MAGNUM';
-						break;
-					case 'weapon_smg1':
-						weaponLabel.text = 'SMG\n(SUBMACHINE GUN)';
-						break;
-					case 'weapon_ar2':
-						weaponLabel.text = 'OVERWATCH STANDARD ISSUE\n(PULSE-RIFLE)';
-						break;
-					case 'weapon_crossbow':
-						weaponLabel.text = 'CROSSBOW';
-						break;
-					case 'weapon_shotgun':
-						weaponLabel.text = 'SHOTGUN';
-						break;
-					case 'weapon_rpg':
-						weaponLabel.text = 'RPG\n(ROCKET PROPELLED GRENADE)';
-						break;
-					case 'weapon_frag':
-						weaponLabel.text = 'GRENADE';
-						break;
-					case 'weapon_bugbait':
-						weaponLabel.text = 'PHEROPOD\n(BUGBAIT)';
-						break;
-					case 'weapon_stunstick':
-						weaponLabel.text = 'STUNSTICK';
-						break;
-					default:
-						weaponLabel.text = `${weapon.classname}`;
-						break;
+
+				weaponLabel.text = $.Localize(weaponLocalizedName!);
+
+				if (!weaponLocalizedName) {
+					weaponLabel.text = `${weapon.classname}`;
 				}
+
 				weaponLabel.AddClass('weapons__bucket__entry__name');
 			});
 		}

@@ -26,7 +26,8 @@
 		"HL2_GameOver_Timer_ep2"			"ALL IS DONE\nTHE FREEMAN'S FAILURE TO SEIZE A SWIFT VICTORY\nLEADS TO OUR TOTAL DEFEAT"
 		"HL2_GameOver_Stuck_ep2"			"ASSIGNMENT: TERMINATED\nSUBJECT: FREEMAN\nREASON: DEMONSTRATION OF EXCEEDINGLY POOR JUDGMENT"
 
-		"Portal_Portalgun"					"Aperture Science Handheld Portal Device\n(Portal Gun)"
+		"Portal_Portalgun"					"Handheld Portal Device\n(Portal Gun)"
+		"Portal_Paintgun"					"Paint Gun"
 
 		"HL2_Crowbar"						"Crowbar"
 		"HL2_GravityGun"					"Zero-Point Energy Field Manipulator\n(Gravity Gun)"
@@ -39,6 +40,8 @@
 		"HL2_Grenade"						"Fragmentation Grenade"
 		"HL2_RPG"							"RPG\n(Rocket-Propelled Grenade)"
 		"HL2_Bugbait"						"Pheropod\n(Bugbait)"
+		"HL2_Stunstick"						"Stunstick"
+
 
 		"HL2_SAVING"						"Saving..."
 		"HL2_Saved"							"Saved."
