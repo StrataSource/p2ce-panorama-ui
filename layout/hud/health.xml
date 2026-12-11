@@ -5,7 +5,16 @@
 	</styles>
 
 	<HudHealth class="health">
-		<Label class="health__label" text="HEALTH" />
-		<Label class="health__hp" text="{d:health}" />
+		
+		<Panel class="health__container" id="HealthContainer">
+			<Label class="health__hplabel" text="HEALTH" />
+			<Label class="health__hp" text="{d:health}" />
+		</Panel>
+		
+		<Panel class="health__container" id="ArmorContainer">
+			<Label class="health__armlabel" text="SUIT" />
+			<Label class="health__arm" text="{d:armor}" />
+		</Panel>
+		
 	</HudHealth>
 </root>

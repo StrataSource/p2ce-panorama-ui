@@ -1,30 +1,58 @@
 @use '../config' as *;
 
 .health {
-	margin: 15px;
-	margin-left: 50px;
 	flow-children: right;
-	height: 80px;
-	width: 220px;
 	align: center top;
-	background-color: $hl2-bg;
-	border-radius: 10px;
+	
+	&__container {
+		background-color: $hl2-bg;
+		border-radius: 8px;
+		margin: 25px;
+		margin-left: 34px;
 
-	&__label {
+		height: 80px;
+		width: 230px;
+
+		horizontal-align: center;
+		vertical-align: center;
+		flow-children: right;
+	}
+
+	&__hplabel {
 		color: $hl2-yellow;
 		font-family: $font-halflife2-hud;
 		font-weight: bold;
-		font-size: 16px;
+		font-size: 17px;
 		vertical-align: bottom;
-		margin-left: 15px;
-		margin-bottom: 15px;
+		margin-left: 20px;
+		margin-bottom: 14px;
 	}
 
 	&__hp {
 		color: $hl2-yellow;
 		font-family: $font-halflife2;
-		font-size: 56px;
+		font-size: 65px;
 		horizontal-align: center;
 		vertical-align: center;
+		transform: translatex(7px) translatey(2px);
+	}
+	
+	&__armlabel {
+		color: $hl2-yellow;
+		font-family: $font-halflife2-hud;
+		font-weight: bold;
+		font-size: 17px;
+		vertical-align: bottom;
+		margin-left: 20px;
+		margin-bottom: 14px;
+	}
+
+	&__arm {
+		color: $hl2-yellow;
+		font-family: $font-halflife2;
+		font-size: 65px;
+		horizontal-align: center;
+		vertical-align: center;
+		transform: translatex(7px) translatey(2px);
 	}
 }

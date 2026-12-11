@@ -2,27 +2,29 @@
 
 .ammo {
 	margin: 15px;
-	margin-right: 50px;
+	margin-right: 20px;
 	flow-children: right;
 	height: fit-children;
 	width: fit-children;
+	margin-bottom: 26px;
 
 	&__clip {
 		color: $hl2-yellow;
 		font-family: $font-halflife2;
-		font-size: 56px;
+		font-size: 65px;
 		vertical-align: center;
 		horizontal-align: center;
-		padding-left: 35px;
+		padding-left: 30px;
+		padding-bottom: -1px;
 	}
 
 	&__reserve {
 		color: $hl2-yellow;
 		font-family: $font-halflife2;
-		font-size: 24px;
+		font-size: 32px;
 		vertical-align: bottom;
-		margin-bottom: 15px;
-		padding-right: 35px;
+		margin-bottom: 8px;
+		padding-right: 30px;
 		horizontal-align: right;
 	}
 
@@ -30,7 +32,7 @@
 		color: $hl2-yellow;
 		font-family: $font-halflife2-hud;
 		font-weight: bold;
-		font-size: 16px;
+		font-size: 17px;
 		vertical-align: bottom;
 		margin-left: 15px;
 		margin-bottom: 15px;
@@ -48,7 +50,7 @@
 
 	&__container {
 		background-color: $hl2-bg;
-		border-radius: 10px;
+		border-radius: 8px;
 		margin-right: 15px;
 
 		height: 80px;
@@ -61,7 +63,7 @@
 
 	&__primary {
 		color: $hl2-yellow;
-		width: 250px;
+		width: 290px;
 	}
 
 	&__secondary {
