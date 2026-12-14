@@ -1,0 +1,14 @@
+@use '../config' as *;
+
+.crosshair {
+
+	&__container {
+		width: 256px;
+		height: 256px;
+	}
+
+	&__plus {
+		opacity: 0.75;
+		align: center center;
+	}
+}
