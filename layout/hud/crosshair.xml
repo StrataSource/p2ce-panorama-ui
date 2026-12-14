@@ -1,0 +1,18 @@
+<root>
+	<styles>
+		<include src="file://{resources}/styles/main.scss" />
+		<include src="file://{resources}/styles/hud/crosshair.scss" />
+	</styles>
+
+	<HudCrosshair class="crosshair">
+
+        <Panel class="crosshair__container" id="CrosshairContainer">
+		</Panel>
+
+		<Panel class="crosshair__plus" id="CrosshairPlus">
+            <Image src="file://{images}/crosshair_dots.png"/>
+		</Panel>
+		
+	</HudCrosshair>
+
+</root>
