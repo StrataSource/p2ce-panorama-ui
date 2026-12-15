@@ -607,6 +607,15 @@ $pane-move-time: 0.1s;
 		horizontal-align: right;
 		flow-children: right;
 
+		// TODO: Tooltip appears even for non-linked addons
+		// &:not(:not(.disabled)) > TooltipPanel {
+		// 	tooltip-position: ;
+		// }
+
+		&:hover:not(.disabled) {
+			border-color: $orange;
+		}
+
 		&__text {
 			horizontal-align: right;
 			font-size: 12px;
