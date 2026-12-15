@@ -285,7 +285,7 @@ class CampaignMenu {
 
 		//const chapterString = `[${c.chapters.indexOf(savChapter!) + 1} / ${c.chapters.length}]`;
 
-		this.continueImg.SetImage(this.latestSave.screenshotPath);
+		this.continueImg.SetImage(this.latestSave.screenshotFileName);
 
 		const date = new Date(Number(this.latestSave.fileTime));
 		this.continueBoxText.text = convertTime(date);

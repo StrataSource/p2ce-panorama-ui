@@ -1,5 +1,19 @@
 'use strict';
 
+// Used to defined a map that is wished to be featured on the main menu.
+interface FeaturedMap {
+	// The background can either be a image, video, or BSP. The code will find the first available one in that order.
+	map: string;
+	mapVideo: boolean; // If the background is a video.
+	addonName: string; // Name of addon or map shown.
+	addonLink: string | undefined; // Optional link to addon content that is being shown. Optional for things that aren't publicly available.
+
+	author: {
+		name: string; // Name author prefers to be credited by.
+		steamID: steamID; // SteamID of author to be used for linking the the user avatar image to the users profile.
+	}
+}
+
 class BaseMenu {
 	static buttons: MenuButton[] = [
 		{
@@ -130,17 +144,62 @@ class BaseMenu {
 	static continueImg = $<Image>('#ContinueSaveThumb')!;
 
 	static bgMapLoad: uuid | undefined = undefined;
+	static BgAddonButton = $<Button>('#BgCredit')!;
+	static bgMapAddonLabel = $<Label>('#BgAddonName')!;
 	static bgMapAuthorLabel = $<Label>('#BgName')!;
 	static bgMapAuthorImg = $<Image>('#BgAvatar')!;
 
-	static mapSelection = 0;
-	static maps = [
-		{ map: 'p2ce_background_chmb18_ovg', author: { name: 'Beckeroo', image: 'beckeroo.jpg' } },
-		{ map: 'p2ce_background_gentle_hum', author: { name: 'Beckeroo', image: 'beckeroo.jpg' } },
-		{ map: 'p2ce_background_laser_intro', author: { name: 'pivotman319', image: 'pivotman319.png' } },
-		{ map: 'p2ce_background_mikatastrophe-dark', author: { name: 'mikatastrophe', image: 'mikatastrophe.png' } }
+	static addonSelection = 0;
+	// Array of maps to be featured on the P2:CE main menu.
+	static featuredAddons: FeaturedMap[] = [
+		// { map: 'chmb18_ovg', author: { name: 'Beckeroo', image: 'beckeroo.jpg' } },
+		// { map: 'gentle_hum', author: { name: 'Beckeroo', image: 'beckeroo.jpg' } },
+		// { map: 'mikatastrophe-dark', author: { name: 'mikatastrophe', image: 'mikatastrophe.png' } }
+
+		{
+			map: 'laser_intro',
+			mapVideo: false,
+			addonName: 'Laser Intro Clean Style',
+			addonLink: undefined,
+			author: {
+				name: 'pivotman319',
+				steamID: '76561198167479229'
+			}
+		},
+		{
+			map: 'cat_in_the_box',
+			mapVideo: false,
+			addonName: 'Cat in the Box',
+			addonLink: 'https://steamcommunity.com/sharedfiles/filedetails/?id=3717616848',
+			author: {
+				name: 'kris',
+				steamID: '76561197988301106'
+			}
+		},
+		{
+			map: 'p1_enhanced',
+			mapVideo: true,
+			addonName: 'Portal 1: Enhanced',
+			addonLink: 'https://steamcommunity.com/sharedfiles/filedetails/?id=3709638047',
+			author: {
+				name: 'Crazy',
+				steamID: '76561198041637425'
+			}
+		},
+		{
+			map: 'goo_and_ball',
+			mapVideo: true,
+			addonName: 'Goo and Ball',
+			addonLink: 'https://steamcommunity.com/sharedfiles/filedetails/?id=3845060008',
+			author: {
+				name: 'ToxicPoison',
+				steamID: '76561198288708747',
+			}
+		},
+
 	];
-	static music;
+
+	static music: uuid | undefined = undefined;
 
 	static onLoad() {
 		for (const btn of this.buttons) {
@@ -195,8 +254,6 @@ class BaseMenu {
 		}
 
 		this.setContinueDetails();
-
-		$.DispatchEvent('MainMenuHideBackgroundMovie');
 
 		// load featured Background
 		this.loadBackground();
@@ -254,7 +311,7 @@ class BaseMenu {
 			return;
 		}
 
-		this.continueImg.SetImage(this.latestSave.screenshotPath);
+		this.continueImg.SetImage(this.latestSave.screenshotFileName);
 		const meta =
 			CampaignAPI.GetCampaignMeta(`${savCampaign.bucket.id}/${savCampaign.campaign.id}`) ??
 			new Map<string, string>();
@@ -284,12 +341,42 @@ class BaseMenu {
 	}
 
 	static rerollMap() {
-		this.mapSelection = Math.floor(Math.random() * this.maps.length);
-		//$.Msg(`BASE MENU: Rolled background map: ${this.mapSelection}, ${this.maps[this.mapSelection]}`);
-		const map = this.maps[this.mapSelection];
-		this.bgMapAuthorLabel.text = map.author.name;
-		this.bgMapAuthorImg.SetImage(`file://{images}/menu/featured/author_${map.author.image}`);
-		$.DispatchEvent('MainMenuSetBackgroundImage', `file://{images}/menu/featured/${map.map}.png`);
+		this.addonSelection = Math.floor(Math.random() * this.featuredAddons.length);
+		$.Msg(`BASE MENU: Rolled background map: ${this.addonSelection}, ${JSON.stringify(this.featuredAddons[this.addonSelection])}`);
+
+		const selectedAddon = this.featuredAddons[this.addonSelection];
+
+		// TODO FIXME: Tooltip still appears for disabled addon button
+		if (!selectedAddon.addonLink || selectedAddon.addonLink.length === 0) {
+			this.BgAddonButton.enabled = false;
+			this.BgAddonButton.AddClass('disabled');
+		}
+		this.BgAddonButton.SetPanelEvent('onactivate', () => {
+			if (!selectedAddon.addonLink || selectedAddon.addonLink.length === 0) return;
+			SteamOverlayAPI.OpenURLModal(selectedAddon.addonLink);
+		})
+
+		this.bgMapAddonLabel.text = selectedAddon.addonName;
+		this.bgMapAuthorLabel.text = selectedAddon.author.name;
+		this.bgMapAuthorImg.SetImage(`file://{images}/menu/featured/author_${selectedAddon.author.name}.png`);
+
+		$.DispatchEvent('MainMenuHideBackgroundMovie');
+		$.DispatchEvent('MainMenuHideBackgroundImage', true);
+
+		if (!selectedAddon.map || selectedAddon.map.length === 0) {
+			$.DispatchEvent('MainMenuSetBackgroundImage', getRandomFallbackImage());
+			return;
+		}
+
+		// TODO: Reimplement when loading background maps doesn't have issues.
+		// if (GameInterfaceAPI.GetMaps().find(map => map.name === selectedAddon.map)) {
+		// 	this.loadLiveBg();
+		// }
+		if (selectedAddon.mapVideo) {
+			$.DispatchEvent('MainMenuShowBackgroundMovie', `file://{videos}/menu/featured/p2ce_background_${selectedAddon.map}.webm`);
+		} else {
+			$.DispatchEvent('MainMenuSetBackgroundImage', `file://{images}/menu/featured/p2ce_background_${selectedAddon.map}.png`);
+		}
 	}
 
 	static loadNoRoll() {
@@ -314,7 +401,7 @@ class BaseMenu {
 		$.RegisterForUnhandledEvent('MapLoaded', (map: string, bg: boolean) => {
 			if (bg) {
 				$.Msg('BASE MENU: Background map load detected. Turning off background image/movie.');
-				$.DispatchEvent('MainMenuHideBackgroundImage', undefined);
+				$.DispatchEvent('MainMenuHideBackgroundImage', true);
 				$.DispatchEvent('MainMenuHideBackgroundMovie');
 			}
 		});
@@ -322,6 +409,8 @@ class BaseMenu {
 		$.DispatchEvent('MainBackgroundLoaded');
 	}
 
+	// TODO FIXME: This is currently unused and won't work for everything, example addon maps.
+	// TODO FIXME: If a addon map is wished to be featured, then other addon content needs to not be able to break it.
 	static loadLiveBg() {
 		// load up a random map from our pool
 		$.DispatchEvent('MainMenuSetLoadingIndicatorVisibility', true);
@@ -333,7 +422,7 @@ class BaseMenu {
 			this.bgMapLoad = GameInterfaceAPI.RegisterGameEventHandler(
 				'map_load_failed',
 				(mapName: string, isBackgroundMap: boolean) => {
-					if (!isBackgroundMap || mapName !== `maps\\${this.maps[this.mapSelection].map}.bsp`) return;
+					if (!isBackgroundMap || mapName !== `maps\\${this.featuredAddons[this.addonSelection].map}.bsp`) return;
 					$.Warning('!!!!! Could not load featured background map !!!!!');
 					$.Schedule(0.001, () => {
 						$.DispatchEvent('MainMenuSwitchReverse', false);
@@ -344,20 +433,20 @@ class BaseMenu {
 		}
 
 		$.RegisterForUnhandledEvent('MapLoaded', (map: string, bg: boolean) => {
-			if (bg && map === `maps\\${this.maps[this.mapSelection].map}.bsp`) {
+			if (bg && map === `maps\\${this.featuredAddons[this.addonSelection].map}.bsp`) {
 				$.DispatchEvent('MainMenuHideBackgroundImage', false);
 				$.DispatchEvent('MainMenuSwitchReverse', false);
 				$.DispatchEvent('MainBackgroundLoaded');
 			} else {
 				$.Warning(
-					`BASE MENU: Map loaded, but it failed to pass base bg map check. bgLevel = ${this.maps[this.mapSelection]}, map = ${map}, bg: ${bg}`
+					`BASE MENU: Map loaded, but it failed to pass base bg map check. bgLevel = ${this.featuredAddons[this.addonSelection]}, map = ${map}, bg: ${bg}`
 				);
 			}
 		});
 
 		$.Schedule(0.1, () => {
 			GameInterfaceAPI.ConsoleCommand('disconnect');
-			GameInterfaceAPI.ConsoleCommand(`map_background "${this.maps[this.mapSelection].map}"`);
+			GameInterfaceAPI.ConsoleCommand(`map_background "${this.featuredAddons[this.addonSelection].map}"`);
 		});
 	}
 

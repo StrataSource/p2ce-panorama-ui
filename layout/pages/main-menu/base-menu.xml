@@ -88,13 +88,16 @@
 
 		<Panel class="horizontal-align-right flow-down m-3">
 			<!-- Background author -->
-			<Panel id="BgCredit" class="mainmenu__featured-bg mb-1 MainMenuModeOnly NoCampaignSelectedOnly">
-				<Panel class="flow-down vertical-align-center">
-					<Label class="mainmenu__featured-bg__text" text="#MainMenu_Home_BackgroundCredit" />
-					<Label id="BgName" class="mainmenu__featured-bg__name" text="[PH] Author" />
-				</Panel>
+			<Button id="BgCredit" class="mainmenu__featured-bg mb-1 MainMenuModeOnly NoCampaignSelectedOnly">
+				<TooltipPanel class="" tooltip="#MainMenu_Addons_ViewOnWS">
+					<Panel class="flow-down vertical-align-center">
+						<Label id="BgAddonName" class="mainmenu__featured-bg__name" text="[PH] Addon Name" />
+						<Label class="mainmenu__featured-bg__text" text="#MainMenu_Home_BackgroundCredit" />
+						<Label id="BgName" class="mainmenu__featured-bg__name" text="[PH] Author" />
+					</Panel>
+				</TooltipPanel>
 				<Image id="BgAvatar" class="mainmenu__featured-bg__avatar" scaling="stretch-to-fit-preserve-aspect" />
-			</Panel>
+			</Button>
 			<Panel class="horizontal-align-right flow-right">
 				<TooltipPanel tooltip="#MainMenu_Socials_GitHub">
 					<Button class="button button-2x" onactivate="SteamOverlayAPI.OpenURL('https://p2ce.org/issues')">
