@@ -223,8 +223,8 @@ class BaseMenu {
 		});
 
 		$.RegisterForUnhandledEvent('MainMenuAnimatedSwitch', (c: string) => {
-			// this should be changed in the future for more fluid animation swap
-			// but because of how things work right now, we'll just do it "instantly"
+			// TODO: this should be changed in the future for more fluid animation swap
+			// TODO: but because of how things work right now, we'll just do it "instantly"
 			GameInterfaceAPI.ConsoleCommand('disconnect');
 			$.Schedule(0.01, () => {
 				$.DispatchEvent('MainMenuSwitchFade', true, true);
