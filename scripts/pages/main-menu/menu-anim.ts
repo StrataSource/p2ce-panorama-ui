@@ -36,7 +36,7 @@ class MenuAnimation {
 
 		// background movie
 		$.RegisterForUnhandledEvent('MainMenuShowBackgroundMovie', (src: string, fadeIn: boolean = false) => {
-			$.Msg(`Set movie to ${src}`);
+			//$.Msg(`Set movie to ${src}`);
 			this.movie.SetMovie(src);
 			this.movie.Play();
 			this.movie.visible = true;
