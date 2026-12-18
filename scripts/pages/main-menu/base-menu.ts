@@ -413,24 +413,12 @@ class BaseMenu {
 		if (selectedAddon.mapVideo) {
 			$.DispatchEvent('MainMenuShowBackgroundMovie', `file://{videos}/menu/featured/p2ce_background_${selectedAddon.map}.webm`, true);
 		} else {
-			$.DispatchEvent('MainMenuSetBackgroundImage', `file://{images}/menu/featured/p2ce_background_${selectedAddon.map}.png`);
-		}
-
-		// TODO: check for BG Map Option
-		// eslint-disable-next-line no-constant-condition
-		if (true) {
-			this.loadStaticBg();
-		} else {
-			this.loadLiveBg();
+			$.DispatchEvent('MainMenuShowBackgroundImage', `file://{images}/menu/featured/p2ce_background_${selectedAddon.map}.png`, true);
+			$.DispatchEvent('MainMenuSwitchReverse', false);
 		}
 
 		this.bgMapProgressBar.value = this.bgMapProgressBar.min;
 		this.updateBgProgress();
-	}
-
-	static loadStaticBg() {
-		$.DispatchEvent('MainMenuShowBackgroundImage', undefined, true);
-		$.DispatchEvent('MainMenuSwitchReverse', false);
 
 		$.RegisterForUnhandledEvent('MapLoaded', (map: string, bg: boolean) => {
 			if (bg) {
