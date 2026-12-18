@@ -455,7 +455,7 @@ class BaseMenu {
 			if (bg) {
 				$.Msg('BASE MENU: Background map load detected. Turning off background image/movie.');
 				$.DispatchEvent('MainMenuHideBackgroundImage', true);
-				$.DispatchEvent('MainMenuHideBackgroundMovie');
+				$.DispatchEvent('MainMenuHideBackgroundMovie', false);
 			}
 		});
 

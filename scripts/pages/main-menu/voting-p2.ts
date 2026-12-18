@@ -16,7 +16,7 @@ class VotingMenuPortal2 {
 		p.FindChildTraverse('PauseMenuMainMenuBlur')!.AddClass('mainmenu__pause-blur__anim');
 
 		$.DispatchEvent('MainMenuHideNav', true);
-		$.DispatchEvent('MainMenuHideBackgroundMovie');
+		$.DispatchEvent('MainMenuHideBackgroundMovie', false);
 		$.DispatchEvent('MainMenuSwitchFade', true, undefined);
 		$.DispatchEvent('MainMenuSwitchReverse', false);
 
