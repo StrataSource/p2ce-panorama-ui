@@ -153,6 +153,7 @@ class BaseMenu {
 
 	static addonSelection: number = -1;
 	// Array of maps to be featured on the P2:CE main menu.
+	// TODO-FIXME: Order of featured maps currently matters or else transitions look weird. Has to be image then video or vise versa, not two videos in a row.
 	static featuredAddons: FeaturedMap[] = [
 		// { map: 'chmb18_ovg', author: { name: 'Beckeroo', image: 'beckeroo.jpg' } },
 		// { map: 'gentle_hum', author: { name: 'Beckeroo', image: 'beckeroo.jpg' } },
@@ -185,7 +186,7 @@ class BaseMenu {
 			addonLink: 'https://steamcommunity.com/sharedfiles/filedetails/?id=3845060008',
 			author: {
 				name: 'ToxicPoison',
-				steamID: '76561198288708747',
+				steamID: '76561198288708747'
 			}
 		},
 		{
@@ -262,17 +263,14 @@ class BaseMenu {
 		this.music = $.PlaySoundEvent(music);
 	}
 
-	static updateBgProgress(progressBar: ProgressBar) {
-		if (progressBar.value >= progressBar.max) {
-			//$.DispatchEvent('MainMenuHideBackgroundMovie', true);
-			//$.Schedule(1.5, this.loadBackground);
-
+	static updateBgProgress() {
+		if (this.bgMapProgressBar.value >= this.bgMapProgressBar.max) {
 			this.loadBackground();
 			return;
 		}
 
-		progressBar.value += 0.1;
-		this.progressSchedule = $.Schedule(0.1, () => this.updateBgProgress(progressBar));
+		this.bgMapProgressBar.value += 0.1;
+		this.progressSchedule = $.Schedule(0.1, this.updateBgProgress.bind(this));
 	}
 
 	static stopMusic() {
@@ -356,7 +354,7 @@ class BaseMenu {
 		this.savChapter = savChapter;
 	}
 
-	static rerollMap() {
+	static loadBackground() {
 		if (this.addonSelection === -1) {
 			this.addonSelection = Math.floor(Math.random() * this.featuredAddons.length);
 		} else {
@@ -365,12 +363,11 @@ class BaseMenu {
 				this.addonSelection = 0;
 		}
 
-		// TODO: Comment this out before PR
-		$.Msg(`BASE MENU: Rolled background map: ${this.addonSelection}, ${JSON.stringify(this.featuredAddons[this.addonSelection])}`);
+		//$.Msg(`BASE MENU: Rolled background map: ${this.addonSelection}, ${JSON.stringify(this.featuredAddons[this.addonSelection])}`);
 
 		const selectedAddon = this.featuredAddons[this.addonSelection];
 		const hasAddonLink: boolean = selectedAddon.addonLink !== undefined && selectedAddon.addonLink.length > 0;
-		$.Msg(`HAS ADDON: ${hasAddonLink}`);
+		//$.Msg(`HAS ADDON LINK: ${hasAddonLink}`);
 		this.BgAddonButton.enabled = hasAddonLink;
 		this.BgAddonButton.SetHasClass('disable', !hasAddonLink); // TODO FIXME: This isn't getting applied?
 
@@ -393,7 +390,7 @@ class BaseMenu {
 		});
 		// Resume progress when no longer hovering and hide the tooltip for it
 		this.BgAddonButton.SetPanelEvent('onmouseout', () => {
-			this.progressSchedule = $.Schedule(0.1, () => this.updateBgProgress(this.bgMapProgressBar));
+			this.progressSchedule = $.Schedule(0.1, this.updateBgProgress.bind(this));
 			UiToolkitAPI.HideTextTooltip();
 		});
 
@@ -418,20 +415,6 @@ class BaseMenu {
 		} else {
 			$.DispatchEvent('MainMenuSetBackgroundImage', `file://{images}/menu/featured/p2ce_background_${selectedAddon.map}.png`);
 		}
-	}
-
-	static loadNoRoll() {
-		$.Msg(this.progressSchedule);
-		if (this.progressSchedule) {
-			// TODO-FIXME: Really shouldn't be using a try catch here but because of schedule scopes being weird I need this for now
-			try {
-				$.CancelScheduled(this.progressSchedule);
-			} catch (error) {}
-			this.progressSchedule = undefined;
-		}
-		this.bgMapProgressBar.value = this.bgMapProgressBar.min;
-		//this.updateBgProgress(this.bgMapProgressBar);
-		this.progressSchedule = $.Schedule(0.1, () => this.updateBgProgress(this.bgMapProgressBar));
 
 		// TODO: check for BG Map Option
 		// eslint-disable-next-line no-constant-condition
@@ -440,11 +423,9 @@ class BaseMenu {
 		} else {
 			this.loadLiveBg();
 		}
-	}
 
-	static loadBackground() {
-		this.rerollMap();
-		this.loadNoRoll();
+		this.bgMapProgressBar.value = this.bgMapProgressBar.min;
+		this.updateBgProgress();
 	}
 
 	static loadStaticBg() {
