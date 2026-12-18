@@ -35,15 +35,21 @@ class MenuAnimation {
 		});
 
 		// background movie
-		$.RegisterForUnhandledEvent('MainMenuShowBackgroundMovie', (src: string) => {
+		$.RegisterForUnhandledEvent('MainMenuShowBackgroundMovie', (src: string, fadeIn: boolean = false) => {
 			$.Msg(`Set movie to ${src}`);
 			this.movie.SetMovie(src);
 			this.movie.Play();
 			this.movie.visible = true;
+			if (fadeIn)
+				this.movie.style.animation = 'FadeIn 0.5s ease-out 0s 1 normal forwards';
 		});
-		$.RegisterForUnhandledEvent('MainMenuHideBackgroundMovie', () => {
-			this.movie.Stop();
-			this.movie.visible = false;
+		$.RegisterForUnhandledEvent('MainMenuHideBackgroundMovie', (fadeOut: boolean = false) => {
+			if (fadeOut) {
+				this.movie.style.animation = 'FadeOut 1.5s ease-out 0s 1 normal forwards'
+			} else {
+				this.movie.visible = false;
+				this.movie.Stop();
+			}
 		});
 
 		this.movie.visible = false;
