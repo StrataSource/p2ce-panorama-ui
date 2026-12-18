@@ -162,7 +162,7 @@ class PauseMenu {
 		// so adding another event to just do it again because THE GAME HATES ME!!!!!!!
 		$.DispatchEvent('MainMenuFirstButtonFocus');
 
-		$.DispatchEvent('MainMenuHideBackgroundMovie');
+		$.DispatchEvent('MainMenuHideBackgroundMovie', false);
 		$.DispatchEvent('MainMenuHideBackgroundImage', true);
 		$.DispatchEvent('MainMenuSwitchReverse', true);
 

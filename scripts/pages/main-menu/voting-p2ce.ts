@@ -19,7 +19,7 @@ class VotingMenuP2CE {
 
 		// Hide menu navigation, turn off the movie, play unblur animation
 		$.DispatchEvent('MainMenuHideNav', true);
-		$.DispatchEvent('MainMenuHideBackgroundMovie');
+		$.DispatchEvent('MainMenuHideBackgroundMovie', false);
 		$.DispatchEvent('MainMenuSwitchFade', true, undefined);
 		$.DispatchEvent('MainMenuSwitchReverse', false);
 
