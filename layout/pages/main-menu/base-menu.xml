@@ -88,18 +88,18 @@
 
 		<Panel class="horizontal-align-right flow-down m-3">
 			<!-- Background author -->
-			<TooltipPanel class="" style="" tooltip="#MainMenu_Addons_ViewOnWS">
-				<Button id="BgCredit" class="mainmenu__featured-bg mb-1 MainMenuModeOnly NoCampaignSelectedOnly">
-					<Panel class="flow-down vertical-align-center">
-						<Label id="BgAddonName" class="mainmenu__featured-bg__addonname" text="[PH] Addon Name" />
-						<Panel class="flow-right">
-							<Label class="mainmenu__featured-bg__text" text="#MainMenu_Home_BackgroundCredit" />
-							<Label id="BgName" class="mainmenu__featured-bg__authorname text-weight-bold" text="[PH] Author" />
-						</Panel>
+			<Button id="BgCredit" class="mainmenu__featured-bg MainMenuModeOnly NoCampaignSelectedOnly">
+				<Panel class="flow-down vertical-align-center">
+					<Label id="BgAddonName" class="mainmenu__featured-bg__addonname" text="[PH] Addon Name" />
+					<Panel class="flow-right">
+						<Label class="mainmenu__featured-bg__text" text="#MainMenu_Home_BackgroundCredit" />
+						<Label id="BgName" class="mainmenu__featured-bg__authorname text-weight-bold" text="[PH] Author" />
 					</Panel>
-					<Image id="BgAvatar" class="mainmenu__featured-bg__avatar" scaling="stretch-to-fit-preserve-aspect" />
-				</Button>
-			</TooltipPanel>
+				</Panel>
+				<Image id="BgAvatar" class="mainmenu__featured-bg__avatar" scaling="stretch-to-fit-preserve-aspect" />
+			</Button>
+
+			<ProgressBar id="BgProgressBar" class="mainmenu__featured-bg__progressbar progressbar mb-1" min="0.0" max="10.0" />
 
 			<Panel class="horizontal-align-right flow-right">
 				<TooltipPanel tooltip="#MainMenu_Socials_GitHub">

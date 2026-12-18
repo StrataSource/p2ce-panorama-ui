@@ -144,12 +144,14 @@ class BaseMenu {
 	static continueImg = $<Image>('#ContinueSaveThumb')!;
 
 	static bgMapLoad: uuid | undefined = undefined;
+	static progressSchedule: uuid | undefined = undefined;
 	static BgAddonButton = $<Button>('#BgCredit')!;
 	static bgMapAddonLabel = $<Label>('#BgAddonName')!;
 	static bgMapAuthorLabel = $<Label>('#BgName')!;
 	static bgMapAuthorImg = $<Image>('#BgAvatar')!;
+	static bgMapProgressBar = $<ProgressBar>('#BgProgressBar')!;
 
-	static addonSelection = 0;
+	static addonSelection: number = -1;
 	// Array of maps to be featured on the P2:CE main menu.
 	static featuredAddons: FeaturedMap[] = [
 		// { map: 'chmb18_ovg', author: { name: 'Beckeroo', image: 'beckeroo.jpg' } },
@@ -157,13 +159,13 @@ class BaseMenu {
 		// { map: 'mikatastrophe-dark', author: { name: 'mikatastrophe', image: 'mikatastrophe.png' } }
 
 		{
-			map: 'laser_intro',
-			mapVideo: false,
-			addonName: 'Laser Intro Clean Style',
-			addonLink: undefined,
+			map: 'p1_enhanced',
+			mapVideo: true,
+			addonName: 'Portal 1: Enhanced',
+			addonLink: 'https://steamcommunity.com/sharedfiles/filedetails/?id=3709638047',
 			author: {
-				name: 'pivotman319',
-				steamID: '76561198167479229'
+				name: 'Crazy',
+				steamID: '76561198041637425'
 			}
 		},
 		{
@@ -177,16 +179,6 @@ class BaseMenu {
 			}
 		},
 		{
-			map: 'p1_enhanced',
-			mapVideo: true,
-			addonName: 'Portal 1: Enhanced',
-			addonLink: 'https://steamcommunity.com/sharedfiles/filedetails/?id=3709638047',
-			author: {
-				name: 'Crazy',
-				steamID: '76561198041637425'
-			}
-		},
-		{
 			map: 'goo_and_ball',
 			mapVideo: true,
 			addonName: 'Goo and Ball',
@@ -196,7 +188,16 @@ class BaseMenu {
 				steamID: '76561198288708747',
 			}
 		},
-
+		{
+			map: 'laser_intro',
+			mapVideo: false,
+			addonName: 'Laser Intro Clean Style',
+			addonLink: undefined,
+			author: {
+				name: 'pivotman319',
+				steamID: '76561198167479229'
+			}
+		},
 	];
 
 	static music: uuid | undefined = undefined;
@@ -209,17 +210,16 @@ class BaseMenu {
 		$.RegisterForUnhandledEvent('MainBackgroundLoaded', () => {
 			this.showPrereleaseWarning();
 			if (GameStateAPI.IsPlaytest()) this.showPlaytestConsentPopup();
-
-			const music = `UIPanorama.Music.P2CE.Menu${Math.floor(Math.random() * 8) + 1}`;
-			this.music = $.PlaySoundEvent(music);
 		});
 
 		$.RegisterForUnhandledEvent('MapUnloaded', () => {
 			this.stopMusic();
+			$.DispatchEvent('MainMenuHideBackgroundMovie', false);
 		});
 
 		$.RegisterForUnhandledEvent('MainMenuModeRequestCleanup', () => {
 			this.stopMusic();
+			$.DispatchEvent('MainMenuHideBackgroundMovie', false);
 		});
 
 		$.RegisterForUnhandledEvent('MainMenuAnimatedSwitch', (c: string) => {
@@ -257,6 +257,22 @@ class BaseMenu {
 
 		// load featured Background
 		this.loadBackground();
+
+		const music = `UIPanorama.Music.P2CE.Menu${Math.floor(Math.random() * 8) + 1}`;
+		this.music = $.PlaySoundEvent(music);
+	}
+
+	static updateBgProgress(progressBar: ProgressBar) {
+		if (progressBar.value >= progressBar.max) {
+			//$.DispatchEvent('MainMenuHideBackgroundMovie', true);
+			//$.Schedule(1.5, this.loadBackground);
+
+			this.loadBackground();
+			return;
+		}
+
+		progressBar.value += 0.1;
+		this.progressSchedule = $.Schedule(0.1, () => this.updateBgProgress(progressBar));
 	}
 
 	static stopMusic() {
@@ -341,26 +357,51 @@ class BaseMenu {
 	}
 
 	static rerollMap() {
-		this.addonSelection = Math.floor(Math.random() * this.featuredAddons.length);
+		if (this.addonSelection === -1) {
+			this.addonSelection = Math.floor(Math.random() * this.featuredAddons.length);
+		} else {
+			this.addonSelection++;
+			if (this.addonSelection >= this.featuredAddons.length)
+				this.addonSelection = 0;
+		}
+
+		// TODO: Comment this out before PR
 		$.Msg(`BASE MENU: Rolled background map: ${this.addonSelection}, ${JSON.stringify(this.featuredAddons[this.addonSelection])}`);
 
 		const selectedAddon = this.featuredAddons[this.addonSelection];
+		const hasAddonLink: boolean = selectedAddon.addonLink !== undefined && selectedAddon.addonLink.length > 0;
+		$.Msg(`HAS ADDON: ${hasAddonLink}`);
+		this.BgAddonButton.enabled = hasAddonLink;
+		this.BgAddonButton.SetHasClass('disable', !hasAddonLink); // TODO FIXME: This isn't getting applied?
 
-		// TODO FIXME: Tooltip still appears for disabled addon button
-		if (!selectedAddon.addonLink || selectedAddon.addonLink.length === 0) {
-			this.BgAddonButton.enabled = false;
-			this.BgAddonButton.AddClass('disabled');
-		}
 		this.BgAddonButton.SetPanelEvent('onactivate', () => {
 			if (!selectedAddon.addonLink || selectedAddon.addonLink.length === 0) return;
 			SteamOverlayAPI.OpenURLModal(selectedAddon.addonLink);
 		})
+		// Show the link tooltip and stop progress bar progression
+		this.BgAddonButton.SetPanelEvent('onmouseover', () => {
+			//$.Msg(this.progressSchedule);
+			if (this.progressSchedule) {
+				$.CancelScheduled(this.progressSchedule);
+				this.progressSchedule = undefined;
+			}
+
+			if (!selectedAddon.addonLink || selectedAddon.addonLink.length === 0)
+				return;
+
+			UiToolkitAPI.ShowTextTooltipOnPanel(this.BgAddonButton, $.Localize('#MainMenu_Addons_ViewOnWS'));
+		});
+		// Resume progress when no longer hovering and hide the tooltip for it
+		this.BgAddonButton.SetPanelEvent('onmouseout', () => {
+			this.progressSchedule = $.Schedule(0.1, () => this.updateBgProgress(this.bgMapProgressBar));
+			UiToolkitAPI.HideTextTooltip();
+		});
 
 		this.bgMapAddonLabel.text = selectedAddon.addonName;
 		this.bgMapAuthorLabel.text = selectedAddon.author.name;
 		this.bgMapAuthorImg.SetImage(`file://{images}/menu/featured/author_${selectedAddon.author.name}.png`);
 
-		$.DispatchEvent('MainMenuHideBackgroundMovie');
+		$.DispatchEvent('MainMenuHideBackgroundMovie', true);
 		$.DispatchEvent('MainMenuHideBackgroundImage', true);
 
 		if (!selectedAddon.map || selectedAddon.map.length === 0) {
@@ -373,13 +414,25 @@ class BaseMenu {
 		// 	this.loadLiveBg();
 		// }
 		if (selectedAddon.mapVideo) {
-			$.DispatchEvent('MainMenuShowBackgroundMovie', `file://{videos}/menu/featured/p2ce_background_${selectedAddon.map}.webm`);
+			$.DispatchEvent('MainMenuShowBackgroundMovie', `file://{videos}/menu/featured/p2ce_background_${selectedAddon.map}.webm`, true);
 		} else {
 			$.DispatchEvent('MainMenuSetBackgroundImage', `file://{images}/menu/featured/p2ce_background_${selectedAddon.map}.png`);
 		}
 	}
 
 	static loadNoRoll() {
+		$.Msg(this.progressSchedule);
+		if (this.progressSchedule) {
+			// TODO-FIXME: Really shouldn't be using a try catch here but because of schedule scopes being weird I need this for now
+			try {
+				$.CancelScheduled(this.progressSchedule);
+			} catch (error) {}
+			this.progressSchedule = undefined;
+		}
+		this.bgMapProgressBar.value = this.bgMapProgressBar.min;
+		//this.updateBgProgress(this.bgMapProgressBar);
+		this.progressSchedule = $.Schedule(0.1, () => this.updateBgProgress(this.bgMapProgressBar));
+
 		// TODO: check for BG Map Option
 		// eslint-disable-next-line no-constant-condition
 		if (true) {

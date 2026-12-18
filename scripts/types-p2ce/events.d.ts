@@ -25,8 +25,8 @@ interface GlobalEventNameMap {
 	MainMenuSetBackgroundImage: (img: string) => void;
 	MainMenuShowBackgroundImage: (img?: string, instant?: boolean) => void;
 	MainMenuHideBackgroundImage: (instant?: boolean) => void;
-	MainMenuShowBackgroundMovie: (src: string) => void;
-	MainMenuHideBackgroundMovie: () => void;
+	MainMenuShowBackgroundMovie: (src: string, fadeIn?: boolean) => void;
+	MainMenuHideBackgroundMovie: (fadeOut?: boolean) => void;
 	MainMenuHideNav: (instant?: boolean) => void;
 	MainMenuShowNav: (instant?: boolean) => void;
 	MainMenuAddBgPanel: (panel: Panel) => void;
