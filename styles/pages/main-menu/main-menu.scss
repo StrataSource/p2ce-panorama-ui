@@ -606,26 +606,27 @@ $pane-move-time: 0.1s;
 	}
 
 	&__featured-bg {
+		$this: &;
+
 		background-color: $base-gradient;
 		border: $menu-pane-border;
 		padding: 10px 15px;
 		horizontal-align: right;
 		flow-children: right;
 		tooltip-position: left;
-		tooltip-body-position: 10px 10px;
+		tooltip-body-position: 0px 15px;
 
-		// TODO: Tooltip appears even for non-linked addons
-		// &:not(:not(.disabled)) > TooltipPanel {
-		// 	tooltip-position: ;
-		// }
-
-		&:hover:not(.disabled) {
+		&:hover:not(:disabled) {
 			border-color: $orange;
-			background-color: $primary-900;
+			background-color: $button-background-hover;
+			#{$this} {
+				&__text, &__authorname, &__addonname {
+					color: $base-950;
+				}
+			}
 		}
 
 		&__text {
-			horizontal-align: right;
 			color: $base-300;
 			letter-spacing: 1px;
 			font-size: 12px;
@@ -633,7 +634,6 @@ $pane-move-time: 0.1s;
 
 		&__authorname {
 			@include mixin.font-styles($use-header: true);
-			horizontal-align: right;
 			color: $base-300;
 			letter-spacing: 1px;
 			font-size: 12px;
@@ -642,7 +642,6 @@ $pane-move-time: 0.1s;
 
 		&__addonname {
 			@include mixin.font-styles($use-header: true);
-			horizontal-align: right;
 			color: $base-300;
 			font-size: 16px;
 		}

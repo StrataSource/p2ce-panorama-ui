@@ -154,6 +154,7 @@ class BaseMenu {
 	static addonSelection: number = -1;
 	// Array of maps to be featured on the P2:CE main menu.
 	// TODO-FIXME: Order of featured maps currently matters or else transitions look weird. Has to be image then video or vise versa, not two videos in a row.
+	// TODO: Turn this into a KV3 that can be modified without modifying the script file.
 	static featuredAddons: FeaturedMap[] = [
 		// { map: 'chmb18_ovg', author: { name: 'Beckeroo', image: 'beckeroo.jpg' } },
 		// { map: 'gentle_hum', author: { name: 'Beckeroo', image: 'beckeroo.jpg' } },
@@ -191,7 +192,7 @@ class BaseMenu {
 		},
 		{
 			map: 'laser_intro',
-			mapVideo: false,
+			mapVideo: true,
 			addonName: 'Laser Intro Clean Style',
 			addonLink: undefined,
 			author: {
@@ -369,7 +370,6 @@ class BaseMenu {
 		const hasAddonLink: boolean = selectedAddon.addonLink !== undefined && selectedAddon.addonLink.length > 0;
 		//$.Msg(`HAS ADDON LINK: ${hasAddonLink}`);
 		this.BgAddonButton.enabled = hasAddonLink;
-		this.BgAddonButton.SetHasClass('disable', !hasAddonLink); // TODO FIXME: This isn't getting applied?
 
 		this.BgAddonButton.SetPanelEvent('onactivate', () => {
 			if (!selectedAddon.addonLink || selectedAddon.addonLink.length === 0) return;
@@ -377,7 +377,6 @@ class BaseMenu {
 		})
 		// Show the link tooltip and stop progress bar progression
 		this.BgAddonButton.SetPanelEvent('onmouseover', () => {
-			//$.Msg(this.progressSchedule);
 			if (this.progressSchedule) {
 				$.CancelScheduled(this.progressSchedule);
 				this.progressSchedule = undefined;
