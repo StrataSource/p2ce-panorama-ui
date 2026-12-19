@@ -214,25 +214,27 @@
 					<Label text="#Settings_General_Auto" value="-1" id="gpumemlevel3" />
 				</SettingsEnumDropDown>
 
-				<SettingsEnumDropDown
-					text="#Settings_Render_Multicore"
-					onuserinputsubmit="SettingsShared.videoSettingsOnUserInputSubmit()"
-					id="MatQueueMode"
-					infomessage="#Settings_Render_Multicore_Info"
-				>
-					<Label text="#Settings_General_Disabled" value="0" id="multicore0" />
-					<Label text="#Settings_General_Enabled" value="-1" id="multicore1" />
-				</SettingsEnumDropDown>
+				<!--! REMOVE ONCE SETTINGS PANELS CAN EXIST OPTIONALLY! -->
+				<Panel style="visibility: collapse;">
+					<SettingsEnumDropDown
+						text="#Settings_Render_Multicore"
+						onuserinputsubmit="SettingsShared.videoSettingsOnUserInputSubmit()"
+						id="MatQueueMode"
+						infomessage="#Settings_Render_Multicore_Info"
+						class=""
+					>
+						<Label text="#Settings_General_Disabled" value="0" id="multicore0" />
+						<Label text="#Settings_General_Enabled" value="-1" id="multicore1" />
+					</SettingsEnumDropDown>
+				</Panel>
+
 
 				<SettingsEnumDropDown
 					text="#Settings_Render_AntialiasingMode"
 					onuserinputsubmit="SettingsShared.videoSettingsOnUserInputSubmit()"
 					id="AAMode"
 					infomessage="#Settings_Render_AntialiasingMode_Info"
-				>
-					<Label value="#Settings_General_Disabled" id="antialisaing0" />
-					<Label value="#Settings_General_Enabled" id="antialiasing1" />
-				</SettingsEnumDropDown>
+				/>
 
 				<SettingsEnumDropDown
 					text="#Settings_Render_FXAA"
@@ -279,7 +281,7 @@
 					<Label text="#Settings_General_Disabled" value="0" id="motionblur0" />
 					<Label text="#Settings_General_Enabled" value="1" id="motionblur1" />
 				</SettingsEnumDropDown>
-				
+
 				<SettingsEnumDropDown
 					text="#Settings_Render_VolumetricsQuality"
 					onuserinputsubmit="SettingsShared.videoSettingsOnUserInputSubmit()"
