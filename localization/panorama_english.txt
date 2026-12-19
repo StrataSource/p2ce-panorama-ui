@@ -787,7 +787,7 @@
 		"MainMenu_Home_Resume"							"Resume Game"
 		"MainMenu_Home_Resume_Tagline"					"Close this menu and unpause the game"
 		"MainMenu_Home_Continue"						"Continue Game"
-		"MainMenu_Home_BackgroundCredit"				"Background By: "
+		"MainMenu_Home_BackgroundCredit"				"By: "
 		"MainMenu_Loading"								"Loading..."
 
 		// socials
