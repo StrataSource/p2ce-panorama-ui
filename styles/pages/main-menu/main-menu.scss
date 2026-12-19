@@ -201,21 +201,21 @@ $pane-move-time: 0.1s;
 		width: 672px;
 		height: 100%;
 		background-color: gradient(linear, 0% 0%, 100% 0%, from($base-950), to(rgba(0, 0, 0, 0)));
-		opacity: 0;
+		opacity: 1.0;
 	}
 
 	&__grid1 {
 		vertical-align: top;
 		horizontal-align: left;
 		transform: scaleY(-1) translateX(-1px) translateY(-1px);
-		opacity: 0.75;
+		opacity: 0.0;
 	}
 
 	&__grid2 {
 		vertical-align: bottom;
 		horizontal-align: left;
 		transform: translateX(-1px) translateY(1px);
-		opacity: 0.75;
+		opacity: 0.0;
 	}
 
 	&__logo-space {
@@ -258,6 +258,13 @@ $pane-move-time: 0.1s;
 			flow-children: down;
 			margin-top: 60px;
 			margin-bottom: 200px;
+			// margin-left: 100px;
+			// border: $menu-pane-border;
+			// background-color: $base-gradient;
+			// background-image: url('file://{images}/menu/menu_grid6.png');
+			// background-img-opacity: 0.25;
+			// background-size: 256px;
+			// background-repeat: repeat-y;
 		}
 
 		&__controls {

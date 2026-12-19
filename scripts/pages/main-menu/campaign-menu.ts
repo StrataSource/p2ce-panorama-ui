@@ -77,6 +77,7 @@ class CampaignMenu {
 				$.Schedule(0.1, () => {
 					$.Msg('CAMPAIGN MENU: Clearing active campaign');
 					CampaignAPI.SetActiveCampaign(null);
+
 				});
 			},
 			focused: () => {
@@ -223,7 +224,7 @@ class CampaignMenu {
 			const bgMusic = (ch['background_music'] as string) ?? '';
 			$.DispatchEvent('MainMenuHideBackgroundImage', false);
 			$.DispatchEvent('MainMenuSwitchReverse', false);
-			$.DispatchEvent('MainMenuHideBackgroundMovie');
+			$.DispatchEvent('MainMenuHideBackgroundMovie', false);
 			if (bgMusic.length > 0) {
 				this.music = $.PlaySoundEvent(bgMusic);
 			}
@@ -350,7 +351,7 @@ class CampaignMenu {
 		} else if (!doFallbackImage && bgMovie.length > 0) {
 			$.DispatchEvent('MainMenuSwitchReverse', false);
 			$.DispatchEvent('MainMenuHideBackgroundImage', true);
-			$.DispatchEvent('MainMenuShowBackgroundMovie', `${basePath}${bgMovie}`);
+			$.DispatchEvent('MainMenuShowBackgroundMovie', `${basePath}${bgMovie}`, false);
 			playMusic();
 		} else if (bgImage.length > 0) {
 			$.DispatchEvent('MainMenuSwitchReverse', false);
