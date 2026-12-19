@@ -325,7 +325,7 @@ class BaseMenu {
 			return;
 		}
 
-		this.continueImg.SetImage(this.latestSave.screenshotFileName);
+		this.continueImg.SetImage(this.latestSave.screenshotPath);
 		const meta =
 			CampaignAPI.GetCampaignMeta(`${savCampaign.bucket.id}/${savCampaign.campaign.id}`) ??
 			new Map<string, string>();
