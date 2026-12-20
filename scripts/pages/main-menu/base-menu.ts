@@ -172,7 +172,7 @@ class BaseMenu {
 		},
 		{
 			map: 'cat_in_the_box',
-			mapVideo: false,
+			mapVideo: true,
 			addonName: 'Cat in the Box',
 			addonLink: 'https://steamcommunity.com/sharedfiles/filedetails/?id=3717616848',
 			author: {
