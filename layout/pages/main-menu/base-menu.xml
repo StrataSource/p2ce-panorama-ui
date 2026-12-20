@@ -99,7 +99,7 @@
 				<Image id="BgAvatar" class="mainmenu__featured-bg__avatar" scaling="stretch-to-fit-preserve-aspect" />
 			</Button>
 
-			<ProgressBar id="BgProgressBar" class="mainmenu__featured-bg__progressbar progressbar mb-1" min="0.0" max="10.0" />
+			<ProgressBar id="BgProgressBar" class="mainmenu__featured-bg__progressbar mb-1" min="0.0" max="10.0" />
 
 			<Panel class="horizontal-align-right flow-right">
 				<TooltipPanel tooltip="#MainMenu_Socials_GitHub">
