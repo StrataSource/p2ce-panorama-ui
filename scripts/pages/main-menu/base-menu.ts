@@ -259,6 +259,7 @@ class BaseMenu {
 
 		// load featured Background
 		this.loadBackground();
+		$.DispatchEvent('MainMenuSwitchReverse', false);
 
 		const music = `UIPanorama.Music.P2CE.Menu${Math.floor(Math.random() * 8) + 1}`;
 		this.music = $.PlaySoundEvent(music);
@@ -413,7 +414,6 @@ class BaseMenu {
 			$.DispatchEvent('MainMenuShowBackgroundMovie', `file://{videos}/menu/featured/p2ce_background_${selectedAddon.map}.webm`, true);
 		} else {
 			$.DispatchEvent('MainMenuShowBackgroundImage', `file://{images}/menu/featured/p2ce_background_${selectedAddon.map}.png`, true);
-			$.DispatchEvent('MainMenuSwitchReverse', false);
 		}
 
 		this.bgMapProgressBar.value = this.bgMapProgressBar.min;
