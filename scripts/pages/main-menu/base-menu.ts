@@ -145,7 +145,7 @@ class BaseMenu {
 
 	static bgMapLoad: uuid | undefined = undefined;
 	static progressSchedule: uuid | undefined = undefined;
-	static BgAddonButton = $<Button>('#BgCredit')!;
+	static bgAddonButton = $<Button>('#BgCredit')!;
 	static bgMapAddonLabel = $<Label>('#BgAddonName')!;
 	static bgMapAuthorLabel = $<Label>('#BgName')!;
 	static bgMapAuthorImg = $<Image>('#BgAvatar')!;
@@ -369,14 +369,14 @@ class BaseMenu {
 		const selectedAddon = this.featuredAddons[this.addonSelection];
 		const hasAddonLink: boolean = selectedAddon.addonLink !== undefined && selectedAddon.addonLink.length > 0;
 		//$.Msg(`HAS ADDON LINK: ${hasAddonLink}`);
-		this.BgAddonButton.enabled = hasAddonLink;
+		this.bgAddonButton.enabled = hasAddonLink;
 
-		this.BgAddonButton.SetPanelEvent('onactivate', () => {
+		this.bgAddonButton.SetPanelEvent('onactivate', () => {
 			if (!selectedAddon.addonLink || selectedAddon.addonLink.length === 0) return;
 			SteamOverlayAPI.OpenURLModal(selectedAddon.addonLink);
 		})
 		// Show the link tooltip and stop progress bar progression
-		this.BgAddonButton.SetPanelEvent('onmouseover', () => {
+		this.bgAddonButton.SetPanelEvent('onmouseover', () => {
 			if (this.progressSchedule) {
 				$.CancelScheduled(this.progressSchedule);
 				this.progressSchedule = undefined;
@@ -385,10 +385,10 @@ class BaseMenu {
 			if (!selectedAddon.addonLink || selectedAddon.addonLink.length === 0)
 				return;
 
-			UiToolkitAPI.ShowTextTooltipOnPanel(this.BgAddonButton, $.Localize('#MainMenu_Addons_ViewOnWS'));
+			UiToolkitAPI.ShowTextTooltipOnPanel(this.bgAddonButton, $.Localize('#MainMenu_Addons_ViewOnWS'));
 		});
 		// Resume progress when no longer hovering and hide the tooltip for it
-		this.BgAddonButton.SetPanelEvent('onmouseout', () => {
+		this.bgAddonButton.SetPanelEvent('onmouseout', () => {
 			this.progressSchedule = $.Schedule(0.1, this.updateBgProgress.bind(this));
 			UiToolkitAPI.HideTextTooltip();
 		});
