@@ -146,8 +146,7 @@ class BaseMenu {
 	static bgMapLoad: uuid | undefined = undefined;
 	static progressSchedule: uuid | undefined = undefined;
 	static bgAddonButton = $<Button>('#BgCredit')!;
-	static bgMapAddonLabel = $<Label>('#BgAddonName')!;
-	static bgMapAuthorLabel = $<Label>('#BgName')!;
+	static bgMapDetailsLabel = $<Label>('#BgMapDetails')!;
 	static bgMapAuthorImg = $<Image>('#BgAvatar')!;
 	static bgMapProgressBar = $<ProgressBar>('#BgProgressBar')!;
 
@@ -393,8 +392,9 @@ class BaseMenu {
 			UiToolkitAPI.HideTextTooltip();
 		});
 
-		this.bgMapAddonLabel.text = selectedAddon.addonName;
-		this.bgMapAuthorLabel.text = selectedAddon.author.name;
+		this.bgMapDetailsLabel.SetDialogVariable('addonName', selectedAddon.addonName);
+		this.bgMapDetailsLabel.SetDialogVariable('authorName', selectedAddon.author.name);
+		this.bgMapDetailsLabel.text = $.Localize('#MainMenu_Home_BackgroundCredit', this.bgMapDetailsLabel);
 		this.bgMapAuthorImg.SetImage(`file://{images}/menu/featured/author_${selectedAddon.author.name}.png`);
 
 		$.DispatchEvent('MainMenuHideBackgroundMovie', true);

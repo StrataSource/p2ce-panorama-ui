@@ -631,21 +631,9 @@ $pane-move-time: 0.1s;
 		&__text {
 			color: $base-300;
 			letter-spacing: 1px;
-			font-size: 12px;
-		}
-
-		&__authorname {
-			@include mixin.font-styles($use-header: true);
-			color: $base-300;
-			letter-spacing: 1px;
-			font-size: 12px;
-			font-weight: bold;
-		}
-
-		&__addonname {
-			@include mixin.font-styles($use-header: true);
-			color: $base-300;
 			font-size: 16px;
+			text-align: right;
+			vertical-align: center;
 		}
 
 		&__avatar {
