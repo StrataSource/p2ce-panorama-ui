@@ -77,7 +77,6 @@ class CampaignMenu {
 				$.Schedule(0.1, () => {
 					$.Msg('CAMPAIGN MENU: Clearing active campaign');
 					CampaignAPI.SetActiveCampaign(null);
-
 				});
 			},
 			focused: () => {
