@@ -153,7 +153,6 @@ class BaseMenu {
 
 	static addonSelection: number = -1;
 	// Array of maps to be featured on the P2:CE main menu.
-	// TODO-FIXME: Order of featured maps currently matters or else transitions look weird. Has to be image then video or vise versa, not two videos in a row.
 	// TODO: Turn this into a KV3 that can be modified without modifying the script file.
 	static featuredAddons: FeaturedMap[] = [
 		// { map: 'chmb18_ovg', author: { name: 'Beckeroo', image: 'beckeroo.jpg' } },
