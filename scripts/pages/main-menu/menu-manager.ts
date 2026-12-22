@@ -120,7 +120,7 @@ class MenuManager {
 				);
 			});
 
-			$.RegisterForUnhandledEvent('MainMenuAddBgPanel', (panel: Panel) => {
+			$.RegisterForUnhandledEvent('MainMenuAddBgPanel', (panel: GenericPanel) => {
 				panel.SetParent(this.menuBackground);
 				panel.SetReadyForDisplay(true);
 			});

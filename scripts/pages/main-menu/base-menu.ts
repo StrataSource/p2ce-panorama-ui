@@ -150,6 +150,9 @@ class BaseMenu {
 	static bgMapAuthorImg = $<Image>('#BgAvatar')!;
 	static bgMapProgressBar = $<ProgressBar>('#BgProgressBar')!;
 
+	static movie1 = $<Movie>('#BaseMenuBackgroundMovie1')!;
+	static movie2 = $<Movie>('#BaseMenuBackgroundMovie2')!;
+
 	static addonSelection: number = -1;
 	// Array of maps to be featured on the P2:CE main menu.
 	// TODO: Turn this into a KV3 that can be modified without modifying the script file.
@@ -245,6 +248,9 @@ class BaseMenu {
 		p.SetReadyForDisplay(false);
 		p.LoadLayoutSnippet('MenuBackgroundLayer');
 		$.DispatchEvent('MainMenuAddBgPanel', p);
+		// Make sure the panels remain in the background for the main menu.
+		$.DispatchEvent('MainMenuAddBgPanel', this.movie1);
+		$.DispatchEvent('MainMenuAddBgPanel', this.movie2);
 
 		const logo = p.FindChildTraverse('ContinueSaveLogo');
 		if (logo) {
@@ -259,6 +265,7 @@ class BaseMenu {
 		this.loadBackground();
 		$.DispatchEvent('MainMenuSwitchReverse', false);
 
+		// Play random music track.
 		const music = `UIPanorama.Music.P2CE.Menu${Math.floor(Math.random() * 8) + 1}`;
 		this.music = $.PlaySoundEvent(music);
 	}
@@ -271,6 +278,23 @@ class BaseMenu {
 
 		this.bgMapProgressBar.value += 0.1;
 		this.progressSchedule = $.Schedule(0.1, this.updateBgProgress.bind(this));
+	}
+
+	static switchMovieBackgrounds(src: string) {
+		const movie1Visible = this.movie1.visible;
+		const activeMovie = movie1Visible ? this.movie1 : this.movie2;
+		const nextMovie = movie1Visible ? this.movie2 : this.movie1;
+
+		nextMovie.SetMovie(src);
+
+		activeMovie.style.animation = 'FadeOut 1.5s ease-out 0s 1 normal forwards';
+		$.Schedule(1.6, () => {
+			activeMovie.visible = false;
+			activeMovie.Stop();
+		});
+		nextMovie.visible = true;
+		nextMovie.Play();
+		nextMovie.style.animation = 'FadeIn 1.5s ease-out 0s 1 normal forwards';
 	}
 
 	static stopMusic() {
@@ -397,7 +421,7 @@ class BaseMenu {
 		this.bgMapDetailsLabel.text = $.Localize('#MainMenu_Home_BackgroundCredit', this.bgMapDetailsLabel);
 		this.bgMapAuthorImg.SetImage(`file://{images}/menu/featured/author_${selectedAddon.author.name}.png`);
 
-		$.DispatchEvent('MainMenuHideBackgroundMovie', true);
+		$.DispatchEvent('MainMenuHideBackgroundMovie', false);
 		$.DispatchEvent('MainMenuHideBackgroundImage', true);
 
 		if (!selectedAddon.map || selectedAddon.map.length === 0) {
@@ -410,7 +434,8 @@ class BaseMenu {
 		// 	this.loadLiveBg();
 		// }
 		if (selectedAddon.mapVideo) {
-			$.DispatchEvent('MainMenuShowBackgroundMovie', `file://{videos}/menu/featured/p2ce_background_${selectedAddon.map}.webm`, true);
+			//$.DispatchEvent('MainMenuShowBackgroundMovie', `file://{videos}/menu/featured/p2ce_background_${selectedAddon.map}.webm`, true);
+			this.switchMovieBackgrounds(`file://{videos}/menu/featured/p2ce_background_${selectedAddon.map}.webm`);
 		} else {
 			$.DispatchEvent('MainMenuShowBackgroundImage', `file://{images}/menu/featured/p2ce_background_${selectedAddon.map}.png`, true);
 		}

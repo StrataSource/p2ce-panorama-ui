@@ -787,7 +787,7 @@
 		"MainMenu_Home_Resume"							"Resume Game"
 		"MainMenu_Home_Resume_Tagline"					"Close this menu and unpause the game"
 		"MainMenu_Home_Continue"						"Continue Game"
-		"MainMenu_Home_BackgroundCredit"				"<b>\"{s:addonName}\"</b>\nby: <b>{s:authorName}</b>"
+		"MainMenu_Home_BackgroundCredit"				"<i>{s:addonName}</i>\nBy: <b>{s:authorName}</b>"
 		"MainMenu_Loading"								"Loading..."
 
 		// socials
@@ -800,7 +800,7 @@
 		// featured
 		"MainMenu_Featured_Title"						"Featured Item: {s:featured_item_name}"
 		"MainMenu_Featured_Title_PH"					"Querying Item Details"
-		"MainMenu_Featured_Author"						"By {s:featured_item_author}"
+		"MainMenu_Featured_Author"						"By: {s:featured_item_author}"
 		"MainMenu_Featured_Author_PH"					"Downloading information from the Steam Workshop..."
 		"MainMenu_Featured_Unavailable_Title"			"Featured Item Not Available"
 		"MainMenu_Featured_Unavailable_Description"		"The Steam Web API could not be reached or is experiencing a technical problem. Featured items are temporarily unavailable."
@@ -987,7 +987,7 @@ Please install and mount the above games first to access this campaign."
 		"MainMenu_Campaigns_MM_Back"								"Back"
 		"MainMenu_Campaigns_MM_CampaignName_placeholder"			"{s:campaign_name}"	// This string is for campaigns that don't have a logo
 		"MainMenu_Campaigns_MM_CampaignDescription_placeholder"		"{s:campaign_desc}"
-		"MainMenu_Campaigns_MM_CampaignAuthor"						"By {s:author}"
+		"MainMenu_Campaigns_MM_CampaignAuthor"						"By: {s:author}"
 		"MainMenu_Campaigns_MM_ChapterNum"							"Chapter {i:chapter_num}"
 		"MainMenu_Campaigns_MM_ChapterName"							"{s:chapter_name}"
 		"MainMenu_Campaigns_MM_ChapterDesc"							"{s:chapter_desc}"

@@ -29,7 +29,7 @@ interface GlobalEventNameMap {
 	MainMenuHideBackgroundMovie: (fadeOut?: boolean) => void;
 	MainMenuHideNav: (instant?: boolean) => void;
 	MainMenuShowNav: (instant?: boolean) => void;
-	MainMenuAddBgPanel: (panel: Panel) => void;
+	MainMenuAddBgPanel: (panel: GenericPanel) => void;
 	MainMenuShowFeaturedOverlay: (image: string) => void;
 	MainMenuHideFeaturedOverlay: () => void;
 	MainMenuAnimatedSwitch: (campaign: string) => void;

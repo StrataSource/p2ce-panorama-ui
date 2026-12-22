@@ -11,9 +11,6 @@ class MenuAnimation {
 
 	static isBlurred = false;
 
-	// constants
-	static BACKGROUND_IMAGE_FADE_IN_TIME = 0.5;
-
 	static init() {
 		// loading indicator
 		$.RegisterForUnhandledEvent('MainMenuSetLoadingIndicatorVisibility', (visible: boolean) => {
@@ -63,7 +60,7 @@ class MenuAnimation {
 		if (instant) {
 			this.imgBg.style.animation = 'FadeOut 0.01s ease-out 0s 1 reverse forwards';
 		} else {
-			this.imgBg.style.animation = `FadeOut ${this.BACKGROUND_IMAGE_FADE_IN_TIME}s ease-out 0s 1 reverse forwards`;
+			this.imgBg.style.animation = 'FadeOut 0.5s ease-out 0s 1 reverse forwards';
 		}
 	}
 
@@ -79,9 +76,6 @@ class MenuAnimation {
 		if (this.isBlurred) return;
 
 		$('#MenuNav')!.enabled = false;
-
-		this.movie = $<Movie>('#MainMenuMovie')!;
-		this.movie.Stop();
 
 		this.switchBlur.RemoveClass('anim-main-menu-switch-reverse');
 
