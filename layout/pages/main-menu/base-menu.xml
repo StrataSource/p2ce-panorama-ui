@@ -32,6 +32,10 @@
 	</snippets>
 
 	<Panel class="full" hittest="false" onload="BaseMenu.onLoad()">
+		<!-- Movie backgrounds. Two are used to fade between one another for the P2:CE main menu backgrounds. -->
+		<Movie id="BaseMenuBackgroundMovie1" class="mainmenu__movie" src="" sound="" controls="none" repeat="true" hittest="false" />
+		<Movie id="BaseMenuBackgroundMovie2" class="mainmenu__movie" src="" sound="" controls="none" repeat="true" hittest="false" />
+
 		<!-- This is here for alignment only -->
 		<Panel class="mainmenu__menu-space" hittest="false">
 			<Button id="FeaturedBtn" class="mainmenu__featured__wrapper" onactivate="$.Msg('blah')">
@@ -93,7 +97,7 @@
 				<Image id="BgAvatar" class="mainmenu__featured-bg__avatar" scaling="stretch-to-fit-preserve-aspect" />
 			</Button>
 
-			<ProgressBar id="BgProgressBar" class="mainmenu__featured-bg__progressbar mb-1" min="0.0" max="10.0" />
+			<ProgressBar id="BgProgressBar" class="mainmenu__featured-bg__progressbar mb-1" min="0.0" max="30.0" />
 
 			<Panel class="horizontal-align-right flow-right">
 				<TooltipPanel tooltip="#MainMenu_Socials_GitHub">
