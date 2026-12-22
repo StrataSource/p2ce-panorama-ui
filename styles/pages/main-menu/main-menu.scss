@@ -119,8 +119,10 @@ $pane-move-time: 0.1s;
 	}
 
 	&__movie {
-		width: 1920px;
-		height: 1080px;
+		width: 100%;
+		height: width-percentage(56.25%);
+		vertical-align: center;
+		overflow: noclip;
 	}
 
 	&__pause-blur {
