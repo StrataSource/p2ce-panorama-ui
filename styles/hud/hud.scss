@@ -64,6 +64,11 @@ Hud,
 	flow-children: down;
 }
 
+#HudTrueCenter {
+	horizontal-align: center;
+	vertical-align: center;
+}
+
 #HudBottomRight {
 	horizontal-align: right;
 	vertical-align: bottom;
