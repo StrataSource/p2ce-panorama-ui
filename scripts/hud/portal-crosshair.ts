@@ -8,9 +8,11 @@ class PortalCrosshair {
     static primaryLastUsedIndicator = $<Image>('#LastUsedPrimaryIndicator')!;
     static secondaryLastUsedIndicator = $<Image>('#LastUsedSecondaryIndicator')!;
 
-    static readonly defaultPrimaryColor: string = '64 160 255'; // light blue
-    static readonly defaultSecondaryColor: string = '255 160 32'; // orange
-
+	// we should be getting the portal gun colors directly for these values in the future,
+    // to allow compat with custom map colors
+    static readonly defaultPrimaryColor: string = '#40a0ffff'; // light blue
+    static readonly defaultSecondaryColor: string = '#ffa020ff'; // orange
+	
     static setPrimaryColor(color: string = this.defaultPrimaryColor) {
         this.primaryPortalReticle.style.washColor = color;
         this.primaryLastUsedIndicator.style.washColor = color;
@@ -22,16 +24,14 @@ class PortalCrosshair {
     }
 
     static SetPortalColors() {
+        const useCustomColors = GameInterfaceAPI.GetSettingInt('cl_portal_alternate_colors');
         const primaryColorCVar = GameInterfaceAPI.GetSettingColor('cl_portal_sp_primary_color');
-        if (primaryColorCVar.length > 0) {
-            this.setPrimaryColor(primaryColorCVar);
-        } else {
-            this.setPrimaryColor(this.defaultPrimaryColor);
-        }
         const secondaryColorCVar = GameInterfaceAPI.GetSettingColor('cl_portal_sp_secondary_color');
-        if (secondaryColorCVar.length > 0) {
+        if (useCustomColors > 0) {
+            this.setPrimaryColor(primaryColorCVar);
             this.setSecondaryColor(secondaryColorCVar);
         } else {
+            this.setPrimaryColor(this.defaultPrimaryColor);
             this.setSecondaryColor(this.defaultSecondaryColor);
         }
     }

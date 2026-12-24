@@ -244,6 +244,9 @@ class MenuManager {
 			$.RegisterConVarChangeListener('cl_portal_sp_secondary_color', (value: string) => {
 				$.DispatchEvent('ReloadPortalSettings');
 			});
+			$.RegisterConVarChangeListener('cl_portal_alternate_colors', (value: string) => {
+				$.DispatchEvent('ReloadPortalSettings');
+			});
 			$.RegisterConVarChangeListener('hud_quickinfo_swap', (value: string) => {
 				$.DispatchEvent('ReloadPortalSettings');
 			});
