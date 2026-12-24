@@ -236,6 +236,18 @@ class MenuManager {
 				$.DispatchEvent('ReloadCCSettings');
 			});
 
+			// Portal Colors
+			// These are here for the same reason as above.
+			$.RegisterConVarChangeListener('cl_portal_sp_primary_color', (value: string) => {
+				$.DispatchEvent('ReloadPortalSettings');
+			});
+			$.RegisterConVarChangeListener('cl_portal_sp_secondary_color', (value: string) => {
+				$.DispatchEvent('ReloadPortalSettings');
+			});
+			$.RegisterConVarChangeListener('hud_quickinfo_swap', (value: string) => {
+				$.DispatchEvent('ReloadPortalSettings');
+			});
+
 			$.RegisterForUnhandledEvent('MainMenuSetPauseBlur', (doBlur: boolean) => {
 				if (doBlur) {
 					this.gradientBar.style.animation = 'FadeIn 0.1s linear 0s 1 normal forwards';

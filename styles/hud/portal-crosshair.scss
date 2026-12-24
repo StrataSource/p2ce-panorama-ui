@@ -6,22 +6,29 @@
 		margin-top: 22px;
 		margin-left: 36px;
 		opacity: 0.5;
+		wash-color: $p2-blue-portal;
+
 		&__alt {
 			margin-top: 40px;
 			margin-left: 48px;
 			opacity: 0.5;
+			wash-color: $p2-orange-portal;
+
 			transform: rotateZ(180deg);
 		}
 	}
 
-	&__circle {
-		opacity: 0.25;
+	&__lastused {
 		margin-top: 58px;
 		margin-left: 22px;
+		opacity: 0.25;
+		wash-color: $p2-blue-portal;
+
 		&__alt {
-			opacity: 0.25;
 			margin-top: 58px;
 			margin-left: 95px;
+			opacity: 0.25;
+			wash-color: $p2-orange-portal;
 		}
 	}
 }

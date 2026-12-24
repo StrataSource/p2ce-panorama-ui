@@ -1,0 +1,49 @@
+<root>
+	<styles>
+		<include src="file://{resources}/styles/main.scss" />
+		<include src="file://{resources}/styles/hud/portal-crosshair.scss" />
+	</styles>
+
+    <scripts>
+		<include src="file://{scripts}/hud/portal-crosshair.ts" />
+	</scripts>
+
+	<HudPortalCrosshair>
+
+        <Panel id="PortalReticles">
+            <Image
+				id="PrimaryPortalReticle"
+				class="reticle__portal"
+				src="file://{images}/portal_crosshair.svg"
+				texturewidth="44"
+				textureheight="66"
+			/>
+			<Image
+				id="SecondaryPortalReticle"
+				class="reticle__portal__alt"
+				src="file://{images}/portal_crosshair.svg"
+				texturewidth="44"
+				textureheight="66"
+			/>
+		</Panel>
+
+        <Panel id="LastUsedPortalIndicators">
+            <Image
+				id="LastUsedPrimaryIndicator"
+				class="reticle__lastused"
+				src="file://{images}/portal_crosshair_lastusedindicator.svg"
+				texturewidth="9"
+				textureheight="14"
+			/>
+			<Image
+				id="LastUsedSecondaryIndicator"
+				class="reticle__lastused__alt"
+				src="file://{images}/portal_crosshair_lastusedindicator.svg"
+				texturewidth="9"
+				textureheight="14"
+			/>
+		</Panel>
+
+	</HudPortalCrosshair>
+
+</root>

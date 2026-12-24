@@ -14,11 +14,11 @@
 		<Panel id="HudCenter" hittest="false" hittestchildren="false">
 			<Frame src="file://{resources}/layout/hud/center-print.xml" />
 		</Panel>
-		
+
 		<!-- Absolute center of the Screen HUD -->
 		<Panel id="HudTrueCenter" hittest="false" histtestchildren="false">
 			<HudCrosshair />
-			<HudPortalReticle />
+			<HudPortalCrosshair />
 		</Panel>
 
 		<!-- HUD anchored to top-left corner of screen, laid out vertically top-to-bottom -->

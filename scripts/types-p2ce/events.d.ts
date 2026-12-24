@@ -42,4 +42,5 @@ interface GlobalEventNameMap {
 	MainMenuFirstButtonFocus: () => void;
 	ReloadCCSettings: () => void;
 	ChangeVersionInfoPosition: (position: number) => void;
+	ReloadPortalSettings: () => void;
 }
