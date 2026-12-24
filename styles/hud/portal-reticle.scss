@@ -1,0 +1,27 @@
+@use '../config' as *;
+
+.reticle {
+
+	&__portal {
+		margin-top: 22px;
+		margin-left: 36px;
+		opacity: 0.5;
+		&__alt {
+			margin-top: 40px;
+			margin-left: 48px;
+			opacity: 0.5;
+			transform: rotateZ(180deg);
+		}
+	}
+
+	&__circle {
+		opacity: 0.25;
+		margin-top: 58px;
+		margin-left: 22px;
+		&__alt {
+			opacity: 0.25;
+			margin-top: 58px;
+			margin-left: 95px;
+		}
+	}
+}

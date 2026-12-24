@@ -1,0 +1,49 @@
+<root>
+	<styles>
+		<include src="file://{resources}/styles/main.scss" />
+		<include src="file://{resources}/styles/hud/portal-reticle.scss" />
+	</styles>
+
+    <scripts>
+		<include src="file://{scripts}/hud/portal-reticle.ts" />
+	</scripts>
+
+	<HudPortalReticle onload="portalCrosshair.onLoad()">
+
+        <Panel id="PortalReticle">
+            <Image 
+				src="file://{images}/portal_crosshair.svg" 
+				texturewidth="44" 
+				textureheight="66" 
+				class="reticle__portal" 
+				id="PortalOneReticle"
+			/>
+			<Image 
+				src="file://{images}/portal_crosshair.svg" 
+				texturewidth="44" 
+				textureheight="66" 
+				class="reticle__portal__alt" 
+				id="PortalTwoReticle"
+			/>
+		</Panel>
+
+        <Panel id="PortalCircle">
+            <Image 
+				src="file://{images}/portal_crosshair_circle.svg" 
+				texturewidth="9" 
+				textureheight="14" 
+				class="reticle__circle" 
+				id="PortalOneCircle"
+			/> 
+			<Image 
+				src="file://{images}/portal_crosshair_circle.svg" 
+				texturewidth="9" 
+				textureheight="14" 
+				class="reticle__circle__alt" 
+				id="PortalTwoCircle"
+			/>
+		</Panel>
+		
+	</HudPortalReticle>
+
+</root>

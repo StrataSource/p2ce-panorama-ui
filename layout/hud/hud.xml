@@ -18,6 +18,7 @@
 		<!-- Absolute center of the Screen HUD -->
 		<Panel id="HudTrueCenter" hittest="false" histtestchildren="false">
 			<HudCrosshair />
+			<HudPortalReticle />
 		</Panel>
 
 		<!-- HUD anchored to top-left corner of screen, laid out vertically top-to-bottom -->
