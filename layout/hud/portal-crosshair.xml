@@ -10,7 +10,7 @@
 
 	<HudPortalCrosshair>
 
-        <Panel id="PortalReticles">
+        <Panel id="PortalReticles" style="width:128px; height:128px">
             <Image
 				id="PrimaryPortalReticle"
 				class="reticle__portal"
@@ -27,7 +27,7 @@
 			/>
 		</Panel>
 
-        <Panel id="LastUsedPortalIndicators">
+        <Panel id="LastUsedPortalIndicators" style="width:128px; height:128px">
             <Image
 				id="LastUsedPrimaryIndicator"
 				class="reticle__lastused"

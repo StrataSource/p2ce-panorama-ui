@@ -2,6 +2,9 @@
 
 class PortalCrosshair {
 
+	static portalReticles = $<Panel>('#PortalReticles');
+    static lastUsedIndicators = $<Panel>('#LastUsedPortalIndicators')
+
     static primaryPortalReticle = $<Image>('#PrimaryPortalReticle')!;
     static secondaryPortalReticle = $<Image>('#SecondaryPortalReticle')!;
 
@@ -39,15 +42,12 @@ class PortalCrosshair {
     static SetReticleOrientation() {
         const swap = GameInterfaceAPI.GetSettingInt('hud_quickinfo_swap') > 0;
 
-        this.primaryPortalReticle.SetHasClass('reticle__portal__alt', swap);
-        this.primaryPortalReticle.SetHasClass('reticle__portal', !swap);
-        this.primaryLastUsedIndicator.SetHasClass('reticle__lastused_alt', swap);
-        this.primaryLastUsedIndicator.SetHasClass('reticle__lastused', !swap);
-
-        this.secondaryPortalReticle.SetHasClass('reticle__portal__alt', !swap);
-        this.secondaryPortalReticle.SetHasClass('reticle__portal', swap);
-        this.secondaryLastUsedIndicator.SetHasClass('reticle__lastused_alt', !swap);
-        this.secondaryLastUsedIndicator.SetHasClass('reticle__lastused', swap);
+        if (!swap) {
+            return
+        } else {
+            this.portalReticles.style.transform = 'rotatez(180deg)';
+            this.lastUsedIndicators.style.transform = 'rotatez(180deg) translatex(-2px)';
+        }
 
         //$.Msg(JSON.stringify(WeaponsAPI.GetActiveWeaponInfo()));
     }
