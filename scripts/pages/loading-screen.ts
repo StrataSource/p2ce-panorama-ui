@@ -31,7 +31,7 @@ class LoadingScreenController {
 					this.bgImage1.SetImage(getRandomFallbackImage());
 				}
 			});
-			this.bgEvent2 = $.RegisterEventHandler('ImageFailedLoad', this.bgImage1, () => {
+			this.bgEvent2 = $.RegisterEventHandler('ImageFailedLoad', this.bgImage2, () => {
 				this.bgImage2.visible = false;
 			});
 		}
@@ -138,13 +138,12 @@ class LoadingScreenController {
 
 			$.Msg(`Image asset path: ${path}`);
 			if (path && path.length > 0) {
-				const split = (path as string).split('.');
-				let join = '';
-				for (let i = 0; i < split.length - 1; ++i) {
-					join += split[i];
-				}
-				setImg(this.bgImage1, join + '_1.' + split[split.length - 1]);
-				setImg(this.bgImage2, join + '_2.' + split[split.length - 1]);
+				const dot = path.lastIndexOf('.');
+				const end = dot > path.lastIndexOf('/') ? dot : path.length;
+				const stem = path.slice(0, end);
+				const extension = path.slice(end);
+				setImg(this.bgImage1, `${stem}_1${extension}`);
+				setImg(this.bgImage2, `${stem}_2${extension}`);
 
 				$.Schedule(0.125, this.updateLoadingScreenInfoRepeater.bind(this));
 			} else {
