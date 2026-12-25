@@ -1,6 +1,7 @@
 'use strict';
 
 const MAX_MATCHES = 16;
+const SEARCH_WORDS = /[\p{L}\p{M}\p{N}_]+/gu;
 
 class SettingsSearch {
 	static panels = {
@@ -48,7 +49,7 @@ class SettingsSearch {
 		this.panels.results.RemoveAndDeleteChildren();
 
 		// Split into individual words
-		this.strings = this.panels.searchTextEntry.text.split(/\s/).filter((s) => /^\w+$/.test(s));
+		this.strings = this.panels.searchTextEntry.text.match(SEARCH_WORDS) ?? [];
 
 		// Don't bother show anything if we only have one char words, can spawn hundreds of panels.
 		if (!this.strings.some((str) => str.length > 1)) {
@@ -171,10 +172,11 @@ class SettingsSearch {
 	static findMatch(inputStringMatches, inputString, testString, type, tagIndex) {
 		if (!testString) return false;
 
-		const testLowerCase = testString.toLowerCase();
-		const index = testLowerCase.indexOf(inputString.toLowerCase());
+		// Use the same word boundaries as the query so "Sync" can match "V-Sync".
+		const words = testString.toLowerCase().match(SEARCH_WORDS);
+		const prefix = inputString.toLowerCase();
 
-		if (index === -1 || (index > 0 && testLowerCase[index - 1] !== ' ')) return false;
+		if (!words?.some((word) => word.startsWith(prefix))) return false;
 
 		inputStringMatches.push({
 			type: type,
