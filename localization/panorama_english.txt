@@ -744,6 +744,8 @@
 		"Settings_Menu_Sentry"							"Sentry Crash Reporting"
 		"Settings_Menu_Sentry_info"						"Controls submission of crash dumps, processed via Sentry.\nThe data used in crash reports contain a complete call stack containing the last few moments of the engine prior to the crash (including the last few lines of developer console log output), the current Steam build ID, and your Steam Community profile ID. No other data is sent to the P2:CE team.\nThis feature is optional and can be turned on or off at any time."
 		"Settings_Menu_Sentry_ConsentButton"			"Update Consent"
+		"Settings_Menu_Sentry_ConsentTitle"			"Sentry Consent"
+		"Settings_Menu_Sentry_ConsentMessage"		"Allow automatic upload of crash dumps?\n\nCrash dumps contain game path information and the SteamID of the currently logged in Steam account."
 		"Settings_Menu_DiscordIntegration"				"Discord Rich Presence"
 		"Settings_Menu_DiscordIntegration_info"			"Enables Discord rich presence integration with P2:CE by displaying the current game state as an activity.\nThis toggle does not alter Discord rich presence enablement in SDK tools such as Hammer."
 

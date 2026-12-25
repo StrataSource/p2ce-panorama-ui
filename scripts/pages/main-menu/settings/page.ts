@@ -177,9 +177,8 @@ class SettingsShared {
 		}
 
 		UiToolkitAPI.ShowGenericPopupYesNo(
-			'Sentry Consent',
-			'Allow automatic upload of crash dumps?' +
-				'\n\nCrash dumps contain game path information and the SteamID of the currently logged in Steam account.',
+			$.Localize('#Settings_Menu_Sentry_ConsentTitle'),
+			$.Localize('#Settings_Menu_Sentry_ConsentMessage'),
 			'wide-popup',
 			() => {
 				GameInterfaceAPI.ConsoleCommand('sentry_consent_give');
