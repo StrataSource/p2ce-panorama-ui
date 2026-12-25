@@ -149,7 +149,7 @@
 					convar="ss_splitmode"
 				>
 					<Label text="#Settings_Portal_Coop_SS_SplitMode_horiz" value="1" id="splitmode1" />
-					<Label text="Settings_Portal_Coop_SS_SplitMode_vert" value="2" id="splitmode2" />
+					<Label text="#Settings_Portal_Coop_SS_SplitMode_vert" value="2" id="splitmode2" />
 					<Label text="#Settings_Portal_Coop_SS_SplitMode_auto" value="0" id="splitmode0" />
 				</SettingsEnumDropDown>
 
