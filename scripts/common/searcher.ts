@@ -54,7 +54,7 @@ function installSearchHandling<UIDType, MatchReturnType>(
 		}
 
 		// split
-		const strings = search.split(/\W/).filter((s) => /^\w+$/.test(s));
+		const strings = search.match(/[\p{L}\p{M}\p{N}_]+/gu) ?? [];
 
 		// don't show one char words
 		if (!strings.some((str) => str.length > 1)) {

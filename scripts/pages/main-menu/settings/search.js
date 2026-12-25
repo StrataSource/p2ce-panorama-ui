@@ -48,7 +48,7 @@ class SettingsSearch {
 		this.panels.results.RemoveAndDeleteChildren();
 
 		// Split into individual words
-		this.strings = this.panels.searchTextEntry.text.split(/\s/).filter((s) => /^\w+$/.test(s));
+		this.strings = this.panels.searchTextEntry.text.match(/[\p{L}\p{M}\p{N}_]+/gu) ?? [];
 
 		// Don't bother show anything if we only have one char words, can spawn hundreds of panels.
 		if (!this.strings.some((str) => str.length > 1)) {
