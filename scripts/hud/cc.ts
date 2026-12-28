@@ -122,6 +122,7 @@ class CloseCaptioning {
 		textAlign: 0,
 		boxWidth: 1102,
 		margin: 6
+		xPadding: 20
 	};
 
 	static getVars() {
@@ -137,6 +138,14 @@ class CloseCaptioning {
 		} else {
 			this.settings.fontType = Number(fontType);
 		}
+
+		//add extra padding when using verdana
+		if (fontType == 3) {
+			this.settings.xPadding = 20;
+		} else {
+			this.settings.xPadding = 15;
+		}
+		this.box.style.padding = `10px ${this.settings.xPadding}px`;
 
 		const textAlign = $.persistentStorage.getItem(CCSetting.TEXT_ALIGN);
 		if (textAlign === null) {
