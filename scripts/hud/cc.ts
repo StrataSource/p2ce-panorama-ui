@@ -20,6 +20,8 @@ class CaptionEntry {
 		this.emitTime = emitTime;
 		this.token = token;
 
+		let fontSizePreset = 20;
+
 		let style = `font-size: ${CloseCaptioning.settings.fontSize}px;`;
 		switch (CloseCaptioning.settings.textAlign) {
 			default:
@@ -39,28 +41,41 @@ class CaptionEntry {
 			default:
 			case 0:
 				style += "font-family: 'Lexend';transform: translateY(-2px);";
+				fontSizePreset = 25;
 				break;
 
 			case 1:
-				style += `font-family: 'Univers LT Std 47 Cn Lt';letter-spacing: 1px;`;
+				style += "font-family: 'Univers LT Std 47 Cn Lt';letter-spacing: 1px;";
+				fontSizePreset = 36;
 				break;
 
 			case 2:
 				style += `font-family: 'GorDIN';font-weight: semi-bold;line-height: ${Math.ceil((CloseCaptioning.settings.fontSize / 20) * 23)}px;transform: translateY(1px);`;
+				fontSizePreset = 23;
 				break;
 
 			case 3:
 				style += "font-family: 'Verdana';letter-spacing: -1px;";
+				fontSizePreset = 21;
 				break;
 
 			case 4:
 				style += "font-family: 'Noto Sans';transform: translateY(1px);";
+				fontSizePreset = 26;
 				break;
 
 			case 5:
 				style += "font-family: 'Stratum2';";
+				fontSizePreset = 25;
 				break;
 		}
+
+		if (!CloseCaptioning.settings.fontSizeOverride) {
+			CloseCaptioning.settings.fontSize = fontSizePreset
+		} else {
+			CloseCaptioning.settings.fontSize = CloseCaptioning.settings.fontSizeOverride
+		}
+		
 		if (CloseCaptioning.settings.bgOpacity <= 0.0) {
 			style += 'text-shadow: 0px 0px 3px 2 #000000;';
 		}
@@ -118,6 +133,7 @@ class CloseCaptioning {
 	static settings = {
 		bgOpacity: 0.75,
 		fontSize: 20,
+		fontSizeOverride: 0,
 		fontType: 0,
 		textAlign: 0,
 		boxWidth: 1102,
@@ -126,7 +142,7 @@ class CloseCaptioning {
 	};
 
 	static getVars() {
-		this.settings.fontSize = GameInterfaceAPI.GetSettingInt('cc_panorama_font_size');
+		this.settings.fontSizeOverride = GameInterfaceAPI.GetSettingInt('cc_panorama_font_size');
 		this.settings.bgOpacity = GameInterfaceAPI.GetSettingFloat('cc_panorama_bg_opacity');
 		this.settings.margin = GameInterfaceAPI.GetSettingInt('cc_panorama_entry_margin');
 
