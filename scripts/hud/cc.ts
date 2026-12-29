@@ -50,7 +50,7 @@ class CaptionEntry {
 				break;
 
 			case 3:
-				style += "font-family: 'Verdana';font-style: italic;letter-spacing: -1px;";
+				style += "font-family: 'Verdana';letter-spacing: -1px;";
 				break;
 
 			case 4:
