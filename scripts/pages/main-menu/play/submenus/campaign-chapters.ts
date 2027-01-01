@@ -280,8 +280,7 @@ class CampaignChapters {
 			let i = 0;
 			this.displayMode === ChapterDisplayMode.CLASSIC
 				? i < this.maxEntryPerPage
-				: i <
-					Math.min(this.maxEntryPerPage, this.chapterCache.length - this.chapterPage * this.maxEntryPerPage);
+				: i < Math.min(this.maxEntryPerPage, this.chapterCache.length - this.chapterPage * this.maxEntryPerPage);
 			++i
 		) {
 			const p = $.CreatePanel('Panel', this.list, 'chapter' + i);
@@ -297,7 +296,9 @@ class CampaignChapters {
 
 		if (this.displayMode === ChapterDisplayMode.SUPER && this.chapterEntries.length > 0) {
 			const entry = this.chapterEntries[0];
-			$.DispatchEvent('Activated', entry.button!, PanelEventSource.PROGRAM);
+			if (entry.unlocked) {
+				$.DispatchEvent('Activated', entry.button!, PanelEventSource.PROGRAM);
+			}
 		}
 
 		for (const entry of this.chapterEntries) {
