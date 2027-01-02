@@ -590,11 +590,13 @@ Label.settings-font-lexend {
 
 Label.settings-font-univers {
 	font-family: 'Univers LT Std 47 Cn Lt';
+	letter-spacing: 1px;
 }
 
 Label.settings-font-gordin {
 	font-family: 'GorDIN';
 	line-height: 24px;
+	font-weight: semi-bold;
 }
 
 Label.settings-font-verdana {
@@ -611,25 +613,35 @@ Label.settings-font-stratum2 {
 
 .settings-font-lexend {
 	font-family: 'Lexend';
+	font-size: 21;
 }
 
 .settings-font-univers {
 	font-family: 'Univers LT Std 47 Cn Lt';
+	letter-spacing: 1px;
+	font-size: 30;
 }
 
 .settings-font-gordin {
 	font-family: 'GorDIN';
 	line-height: 24px;
+	font-weight: semi-bold;
+	font-size: 19;
 }
 
 .settings-font-verdana {
 	font-family: 'Verdana';
+	font-style: italic;
+	letter-spacing: -1px;
+	font-size: 18;
 }
 
 .settings-font-notosans {
 	font-family: 'Noto Sans';
+	font-size: 22;
 }
 
 .settings-font-stratum2 {
 	font-family: 'Stratum2';
+	font-size: 21;
 }
