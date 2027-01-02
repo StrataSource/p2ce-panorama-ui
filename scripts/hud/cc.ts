@@ -20,8 +20,6 @@ class CaptionEntry {
 		this.emitTime = emitTime;
 		this.token = token;
 
-		let fontSizePreset = 20;
-
 		let style = `font-size: ${CloseCaptioning.settings.fontSize}px;`;
 		switch (CloseCaptioning.settings.textAlign) {
 			default:
@@ -41,39 +39,27 @@ class CaptionEntry {
 			default:
 			case 0:
 				style += "font-family: 'Lexend';transform: translateY(-2px);";
-				fontSizePreset = 25;
 				break;
 
 			case 1:
 				style += "font-family: 'Univers LT Std 47 Cn Lt';letter-spacing: 1px;";
-				fontSizePreset = 36;
 				break;
 
 			case 2:
 				style += `font-family: 'GorDIN';font-weight: semi-bold;line-height: ${Math.ceil((CloseCaptioning.settings.fontSize / 20) * 23)}px;transform: translateY(1px);`;
-				fontSizePreset = 23;
 				break;
 
 			case 3:
 				style += "font-family: 'Verdana';letter-spacing: -1px;";
-				fontSizePreset = 21;
 				break;
 
 			case 4:
 				style += "font-family: 'Noto Sans';transform: translateY(1px);";
-				fontSizePreset = 26;
 				break;
 
 			case 5:
 				style += "font-family: 'Stratum2';";
-				fontSizePreset = 25;
 				break;
-		}
-
-		if (!CloseCaptioning.settings.fontSizeOverride) {
-			CloseCaptioning.settings.fontSize = fontSizePreset
-		} else {
-			CloseCaptioning.settings.fontSize = CloseCaptioning.settings.fontSizeOverride
 		}
 		
 		if (CloseCaptioning.settings.bgOpacity <= 0.0) {
@@ -137,8 +123,9 @@ class CloseCaptioning {
 		fontType: 0,
 		textAlign: 0,
 		boxWidth: 1102,
-		margin: 6
-		xPadding: 20
+		margin: 6,
+		xPadding: 20,
+		fontSizePreset: 25
 	};
 
 	static getVars() {
@@ -162,6 +149,46 @@ class CloseCaptioning {
 			this.settings.xPadding = 15;
 		}
 		this.box.style.padding = `10px ${this.settings.xPadding}px`;
+
+		//a separate switch statment is done here to fix the presets not applying to the first caption on each caption reload.
+		switch (fontType) {
+			default:
+			case 0:
+				//lexend
+				this.settings.fontSizePreset = 25;
+				break;
+
+			case 1:
+				//univers
+				this.settings.fontSizePreset = 36;
+				break;
+
+			case 2:
+				//gordin
+				this.settings.fontSizePreset = 23;
+				break;
+
+			case 3:
+				//verdana
+				this.settings.fontSizePreset = 21;
+				break;
+
+			case 4:
+				//noto sans
+				this.settings.fontSizePreset = 26;
+				break;
+
+			case 5:
+				//stratum
+				this.settings.fontSizePreset = 25;
+				break;
+		}
+		
+		if (!this.settings.fontSizeOverride) {
+			this.settings.fontSize = this.settings.fontSizePreset
+		} else {
+			this.settings.fontSize = this.settings.fontSizeOverride
+		}		
 
 		const textAlign = $.persistentStorage.getItem(CCSetting.TEXT_ALIGN);
 		if (textAlign === null) {
